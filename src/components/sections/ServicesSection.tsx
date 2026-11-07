@@ -17,7 +17,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { FiCheck } from "react-icons/fi";
 import { GiLotus } from "react-icons/gi";
 import CardFlipSection from "./CardFlipSection";
-import { LazyMatterportSection } from "./lazy";
+// import { LazyMatterportSection } from "./lazy"; // Disabled: uncomment to re-enable the Matterport 3D tour section
 
 /**
  * Homepage facility card. `tag` is required — a missing tag fails the
@@ -312,9 +312,12 @@ export function ServicesSection() {
           <CardFlipSection />
         </div>
 
+        {/* Disabled for now — to re-enable, uncomment the import of
+            LazyMatterportSection and this block.
         <div className="mt-16">
           <LazyMatterportSection />
         </div>
+        */}
       </div>
 
       <Modal
