@@ -4,7 +4,7 @@ export const FORM_COPY = {
   email: "Email Address",
   emailPlaceholder: "you@example.com",
   phone: "Phone Number",
-  phonePlaceholder: "9851007207",
+  phonePlaceholder: "09851007207",
   interest: "Facility Interest",
   interestAll: "All facilities (full tour)",
   message: "Message / Special Requests",
@@ -13,15 +13,16 @@ export const FORM_COPY = {
   submitting: "Sending…",
   required: "Required",
   optional: "Optional",
-  successTitle: "Request received",
+  successTitle: "Message sent",
   successBody:
-    "Thank you — our team will confirm your reservation shortly during opening hours (6:00 AM – 10:00 PM).",
+    "Thank you — your enquiry has been sent to the Bhaktapur Wellness team.",
   sendAnother: "Send another request",
   errors: {
     name: "Please enter your full name.",
     email: "Please enter a valid email address.",
-    phone: "Please enter a valid phone number (7+ digits).",
-    message: "Please tell us a little about your visit (10+ characters).",
+    phone: "Please enter a valid phone number (at least 10 digits).",
+    message: "Message must be at least 3 characters.",
+    send: "We could not send your message. Please try again shortly.",
   },
 } as const;
 

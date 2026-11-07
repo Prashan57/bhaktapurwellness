@@ -5,56 +5,35 @@ import { Field, Select, TextArea, TextInput } from "@/components/ui/Field";
 import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { CONTACT } from "@/constants/constants";
 import { FORM_COPY, SECTION_COPY } from "@/constants/copy";
+import {
+  CONTACT_INTERESTS,
+  contactFormSchema,
+  getContactFieldErrors,
+  type ContactFormValues,
+} from "@/lib/contactSchema";
+import emailjs from "@emailjs/browser";
 import { useState, type FormEvent } from "react";
 import { FiCheck, FiSend } from "react-icons/fi";
 
-const INTERESTS = [
-  "All facilities (full tour)",
-  "Combined wellness package",
-  "Kickboxing Classes",
-  "Sauna / Steam / Heated Pool",
-  "Locker Membership",
-  "VIP Special Packages",
-  "Gym & Personal Training",
-  "Pro Boxing Studio",
-  "Heated Swimming Pool",
-  "Luxury Spa & Sauna",
-  "Organic Restaurant",
-];
-
-type FormState = {
-  name: string;
-  email: string;
-  phone: string;
-  interest: string;
-  message: string;
-};
+type FormState = ContactFormValues;
 type Errors = Partial<Record<keyof FormState, string>>;
 
 const INITIAL: FormState = {
   name: "",
   email: "",
   phone: "",
-  interest: INTERESTS[0],
+  interest: CONTACT_INTERESTS[0],
   message: "",
 };
 
-function validate(values: FormState): Errors {
-  const errors: Errors = {};
-  if (values.name.trim().length < 2) errors.name = FORM_COPY.errors.name;
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
-    errors.email = FORM_COPY.errors.email;
-  if (values.phone.trim() && values.phone.replace(/\D/g, "").length < 7)
-    errors.phone = FORM_COPY.errors.phone;
-  if (values.message.trim().length < 10)
-    errors.message = FORM_COPY.errors.message;
-  return errors;
-}
+const EMAIL_SUBJECT = "New Website Enquiry - Bhaktapur Wellness";
 
 export function ContactSection() {
   const [values, setValues] = useState<FormState>(INITIAL);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
 
   const set =
     (key: keyof FormState) =>
@@ -67,9 +46,12 @@ export function ContactSection() {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     };
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const next = validate(values);
+    const result = contactFormSchema.safeParse(values);
+    const next = result.success
+      ? {}
+      : getContactFieldErrors(result.error.issues);
     setErrors(next);
     const firstError = (Object.keys(next) as Array<keyof FormState>)[0];
     if (firstError) {
@@ -80,13 +62,44 @@ export function ContactSection() {
             ? "contact-email"
             : firstError === "phone"
               ? "contact-phone"
-              : "contact-message";
+              : firstError === "interest"
+                ? "contact-interest"
+                : "contact-message";
       document.getElementById(target)?.focus();
       return;
     }
+    if (!result.success) return;
+    const validValues = result.data;
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("error");
+      return;
+    }
+
     setStatus("sending");
-    // No backend yet — simulate a successful reservation request.
-    window.setTimeout(() => setStatus("sent"), 700);
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          to_email: CONTACT.email,
+          subject: EMAIL_SUBJECT,
+          name: validValues.name,
+          email: validValues.email,
+          phone: validValues.phone,
+          interest: validValues.interest,
+          message: validValues.message,
+        },
+        { publicKey },
+      );
+      setStatus("sent");
+    } catch (error) {
+      console.error("EmailJS contact form submission failed:", error);
+      setStatus("error");
+    }
   };
 
   const reset = () => {
@@ -173,6 +186,14 @@ export function ContactSection() {
                   className="flex h-full flex-col gap-5"
                   aria-label="Reservation request"
                 >
+                  {status === "error" && (
+                    <p
+                      role="alert"
+                      className="rounded-xl border border-red-300/40 bg-red-950/30 px-4 py-3 text-sm text-red-100"
+                    >
+                      {FORM_COPY.errors.send}
+                    </p>
+                  )}
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <Field
                       id="contact-name"
@@ -217,8 +238,8 @@ export function ContactSection() {
                     <Field
                       id="contact-phone"
                       label={FORM_COPY.phone}
+                      required
                       error={errors.phone}
-                      hint="Optional — for faster confirmation"
                     >
                       <TextInput
                         id="contact-phone"
@@ -228,15 +249,21 @@ export function ContactSection() {
                         value={values.phone}
                         onChange={set("phone")}
                         invalid={Boolean(errors.phone)}
+                        required
                       />
                     </Field>
-                    <Field id="contact-interest" label={FORM_COPY.interest}>
+                    <Field
+                      id="contact-interest"
+                      label={FORM_COPY.interest}
+                      required
+                      error={errors.interest}
+                    >
                       <Select
                         id="contact-interest"
                         value={values.interest}
                         onChange={set("interest")}
                       >
-                        {INTERESTS.map((interest) => (
+                        {CONTACT_INTERESTS.map((interest) => (
                           <option
                             key={interest}
                             value={interest}
