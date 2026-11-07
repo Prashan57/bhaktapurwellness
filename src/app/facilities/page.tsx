@@ -4,7 +4,7 @@ import { FacilitiesOverview } from "@/components/pages/FacilitiesOverview";
 export const metadata: Metadata = {
   title: "Facilities",
   description:
-    "Explore every space at Bhaktapur Wellness — high-performance gym, pro boxing studio, heated pool, luxury spa & sauna, jacuzzi, beauty salon, and organic restaurant.",
+    "Explore every space at Bhaktapur Wellness — high-performance gym, pro boxing, heated pool, spa, sauna & steam, beauty parlour, cafeteria, and organic restaurant.",
 };
 
 export default function FacilitiesPage() {

@@ -20,8 +20,9 @@ export type WellnessPillar = {
 export const SITE = {
   title: "Bhaktapur Wellness",
   shortTitle: "Bhaktapur Wellness",
+  tagline: "Gym, Restaurant, Parlour & Spa",
   description:
-    "Bhaktapur Wellness — Your ultimate sanctuary combining high-performance Gym, Boxing Ring, Heated Swimming Pool, Luxury Spa, and Organic Restaurant.",
+    "Bhaktapur Wellness — Gym, Restaurant, Parlour & Spa. Your ultimate sanctuary combining high-performance Gym, Boxing Ring, Heated Swimming Pool, Luxury Spa, and Organic Restaurant.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   // Default images inside public/
   logo: "/images/gallery/bw.jpg",
@@ -131,20 +132,18 @@ export const LOGOS = {
 };
 
 export const CONTACT = {
-  email: "Wellnessbhaktapur@gmail.com",
+  email: "wellnessbhaktapur@gmail.com",
   phones: [
-    { label: "015925203", href: "tel:+97715925203" },
-    { label: "9851007207", href: "tel:+9779851007207" },
-    { label: "+977 9767653780", href: "tel:+9779767653780" },
+    { label: "01-595203", href: "tel:+9771595203" },
+    { label: "+977-9851411826", href: "tel:+9779851411826" },
   ],
-  hours: "Mon–Sun: 5:00 AM – 10:00 PM",
-  address: "Bhaktapur, Nepal",
+  hours: " 5:00 AM – 10:00 PM",
+  address: "Kaushaltar-03, Madhyapur Thimi",
 };
 
 export const SOCIALS = [
-  { name: "facebook", href: "#" },
-  { name: "instagram", href: "#" },
-  { name: "youtube", href: "#" },
+  { name: "instagram", href: "https://www.instagram.com/bhaktapur_wellness" },
+  { name: "facebook", href: "https://www.facebook.com/BhaktapurWellness" },
 ];
 
 export const THEME = {

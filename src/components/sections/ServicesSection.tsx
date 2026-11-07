@@ -54,7 +54,7 @@ const FACILITIES: ServiceFacility[] = [
   },
   {
     id: "boxing",
-    name: "Pro Boxing Studio",
+    name: "Pro Boxing",
     tag: "Boxing & Martial Arts",
     description:
       "Regulation sparring ring, heavy bags, and coached sessions for every level.",
@@ -69,30 +69,14 @@ const FACILITIES: ServiceFacility[] = [
     pricingHint: "Kickboxing from NRs. 6,000 · full plans on the studio page",
   },
   {
-    id: "dance",
-    name: "Dance Studio",
-    tag: "Movement & Rhythm",
-    description:
-      "Instructor-led dance classes for every level — rhythm, cardio, and confidence.",
-    highlights: [
-      "Guided group dance classes",
-      "Beginner-friendly progressions",
-      "Cardio & flexibility",
-    ],
-    featured: false,
-    href: "/facilities/dance",
-    image: "/images/web/dance-studio.jpg",
-    pricingHint: "Dance from NRs. 3,000 · full plans on the studio page",
-  },
-  {
     id: "pool",
-    name: "Heated Swimming Pool",
+    name: "Heated Pool",
     tag: "Aquatics",
     description:
-      "Year-round heated pool and jacuzzi for laps, recovery, and unwinding.",
+      "Year-round heated pool for laps, recovery, and unwinding.",
     highlights: [
       "Climate-controlled heated pool",
-      "Soothing jacuzzi zone",
+      "Soothing recovery zone",
       "Locker room & towel service",
     ],
     featured: false,
@@ -118,7 +102,7 @@ const FACILITIES: ServiceFacility[] = [
   },
   {
     id: "sauna-steam",
-    name: "Himalayan Sauna & Steam",
+    name: "Sauna & Steam",
     tag: "Heat Therapy",
     description:
       "Salt sauna and aromatic steam sessions in dedicated morning and evening windows.",

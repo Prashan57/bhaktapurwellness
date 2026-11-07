@@ -7,7 +7,6 @@ import {
   FaHandHoldingHeart,
   FaHeart,
   FaLeaf,
-  FaMusic,
   FaShieldAlt,
   FaSpa,
   FaSwimmer,
@@ -28,16 +27,14 @@ import {
   GiScissors,
   GiTreeBranch,
 } from "react-icons/gi";
-import { MdSpa, MdWaves } from "react-icons/md";
+import { MdSpa } from "react-icons/md";
 import type { DurationPlan } from "./membership";
 import {
   CARDIO_PLANS,
-  DANCE_PLANS,
   GYM_CARDIO_PLANS,
   GYM_PLANS,
   KICKBOXING_PLANS,
   LOCKER_PLANS,
-  ZUMBA_PLANS,
 } from "./membership";
 
 export type FacilityFeature = {
@@ -220,7 +217,7 @@ export const FACILITIES: Facility[] = [
   {
     slug: "boxing",
     shortName: "Boxing",
-    name: "Pro Boxing Studio",
+    name: "Pro Boxing",
     tag: "Boxing & Martial Arts",
     tagline: "Unleash Your Fighter",
     description:
@@ -273,79 +270,12 @@ export const FACILITIES: Facility[] = [
     hours: "6:00 AM – 10:00 PM · Daily",
     plans: KICKBOXING_PLANS,
     plansTitle: "Kickboxing Class Plans",
-    plansNote:
-      "Dedicated kickboxing coaching — priced separately from dance and gym plans.",
-  },
-  {
-    slug: "dance",
-    shortName: "Dance",
-    name: "Dance Studio",
-    tag: "Movement & Rhythm",
-    tagline: "Move to Your Rhythm",
-    description:
-      "High-energy dance classes for every level — build coordination, fitness, and confidence on the studio floor.",
-    longDescription:
-      "Our dance studio is built for joyful, disciplined movement. Guided by experienced instructors, classes blend rhythm, cardio conditioning, and technique into sessions that work for complete beginners and seasoned dancers alike. Pick a duration that fits your schedule and stay consistent — progress follows rhythm.",
-    icon: FaMusic,
-    image: "/images/web/dance-studio.jpg",
-    gallery: [
-      "/images/web/dance-studio.jpg",
-      "/images/gallery/zumba.jpg",
-      "/images/gallery/outdoor-activity.jpg",
-    ],
-    highlights: [
-      "Instructor-led dance classes",
-      "Beginner-friendly progressions",
-      "Cardio, coordination & flexibility",
-    ],
-    features: [
-      {
-        icon: FaMusic,
-        title: "Guided Classes",
-        description:
-          "Structured dance sessions led by experienced instructors.",
-      },
-      {
-        icon: FaUsers,
-        title: "All Levels",
-        description:
-          "Progressions that welcome beginners and challenge regulars.",
-      },
-      {
-        icon: FaHeart,
-        title: "Cardio & Mobility",
-        description:
-          "Build stamina, coordination, and flexibility through rhythm.",
-      },
-      {
-        icon: FaClock,
-        title: "Flexible Durations",
-        description:
-          "Monthly to yearly plans so you can commit at your own pace.",
-      },
-    ],
-    stats: [
-      { value: "All", label: "Skill Levels" },
-      { value: "Daily", label: "Group Classes" },
-      { value: "1-1", label: "Personal Guidance" },
-    ],
-    hours: "6:00 AM – 10:00 PM · Daily",
-    plans: DANCE_PLANS,
-    plansTitle: "Dance Class Plans",
-    plansNote:
-      "Four simple durations — pick the rhythm that fits your schedule.",
-    planGroups: [
-      {
-        title: "Zumba Membership",
-        note: "High-energy Zumba with an Extra Premium path to sauna, steam, and spa.",
-        plans: ZUMBA_PLANS,
-      },
-    ],
+    plansNote: "Dedicated kickboxing coaching — priced separately from gym plans.",
   },
   {
     slug: "pool",
     shortName: "Heated Pool",
-    name: "Heated Swimming Pool",
+    name: "Heated Pool",
     tag: "Aquatics",
     tagline: "Dive Into Serenity",
     description:
@@ -456,68 +386,6 @@ export const FACILITIES: Facility[] = [
     hours: "10:00 AM – 7:00 PM · Daily",
     pricing: "NRs. 1,000 per session",
     pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
-  },
-  {
-    slug: "jacuzzi",
-    shortName: "Jacuzzi",
-    name: "Jacuzzi & Hydrotherapy",
-    tag: "Hydro Relaxation",
-    tagline: "Soak Away Tension",
-    description:
-      "Warm bubbling waters, targeted massage jets, and a sun-drenched poolside lounge — the perfect way to melt the day away.",
-    longDescription:
-      "There is nothing quite like sinking into warm, gently churning water at the end of a long day. Our jacuzzi and hydrotherapy zone features heated soaking pools, targeted massage jets, and a serene poolside lounge built for unhurried unwinding. Perfect on its own or after a hard training session, it is our most popular way to finish a perfect day at the sanctuary.",
-    icon: MdWaves,
-    image: "/images/web/jacuzzi-soak.jpg",
-    gallery: [
-      "/images/web/jacuzzi-soak.jpg",
-      "/images/gallery/bw.jpg",
-      "/images/gallery/hero.jpg",
-    ],
-    highlights: [
-      "Heated hydrotherapy soaking pools",
-      "Targeted massage-jet stations",
-      "Serene poolside lounge & towel service",
-    ],
-    features: [
-      {
-        icon: MdWaves,
-        title: "Hydrotherapy Jets",
-        description:
-          "Targeted pressure jets for tired muscles and stressed minds.",
-      },
-      {
-        icon: FaWater,
-        title: "Heated Soaking Pools",
-        description:
-          "Comfortably warm water maintained to the perfect soak temperature.",
-      },
-      {
-        icon: FaUmbrellaBeach,
-        title: "Poolside Lounge",
-        description:
-          "Recliners, shade, and refreshments for lingering relaxation.",
-      },
-      {
-        icon: FaClock,
-        title: "Premium Amenities",
-        description:
-          "Organic towels, robes, and lockers included with every visit.",
-      },
-    ],
-    stats: [
-      { value: "38°C", label: "Soak Temp" },
-      { value: "12", label: "Massage Jets" },
-      { value: "Daily", label: "Open All Week" },
-    ],
-    hours: "7:00 AM – 11:00 AM · 1:00 PM – 4:00 PM · 5:00 PM – 9:00 PM",
-    pricing: "NRs. 1,000 per session",
-    pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
-    slots: [
-      "Morning: 7:00 AM – 11:00 AM",
-      "Afternoon: 1:00 PM – 4:00 PM",
-      "Evening: 5:00 PM – 9:00 PM",
-    ],
   },
   {
     slug: "beauty-salon",
@@ -631,7 +499,7 @@ export const FACILITIES: Facility[] = [
   {
     slug: "sauna-steam",
     shortName: "Sauna Steam",
-    name: "Himalayan Sauna & Steam",
+    name: "Sauna & Steam",
     tag: "Heat Therapy",
     tagline: "Sweat, Reset, Renew",
     description:

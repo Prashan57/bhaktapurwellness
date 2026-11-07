@@ -16,17 +16,17 @@ const FAQ_ITEMS = [
   {
     question: "Can I try a facility before committing to a membership?",
     answer:
-      "Yes — book a sauna, steam & heated pool session (NRs. 1,000) or a guided tour covering the gym, boxing studio, pool, spa & sauna, and restaurant, then decide what fits you best.",
+      "Yes — book a sauna, steam & heated pool session (NRs. 1,000) or a guided tour covering the gym, pro boxing, heated pool, spa & sauna, and restaurant, then decide what fits you best.",
   },
   {
     question: "What are the opening hours?",
     answer:
-      "Open 7 days a week, 6:00 AM to 10:00 PM. Sauna, Steam & Heated Pool sessions run Morning 7:00 AM – 11:00 AM, Afternoon 1:00 PM – 4:00 PM, and Evening 5:00 PM – 9:00 PM.",
+      "Open 7 days a week — Gym 5 AM – 9 PM, Restaurant 7 AM – 10 PM, Cafeteria 7 AM – 9 PM, Spa 10 AM – 7 PM, Parlour 10 AM – 7 PM, and Sauna/Steam & Heated Pool 7–10 AM and 4–8 PM.",
   },
   {
-    question: "Do you run Dance, Kickboxing and personal training?",
+    question: "Do you run Kickboxing and personal training?",
     answer:
-      "Yes — Dance Classes (1 month NRs. 3,000 · 3 months NRs. 8,000 · 6 months NRs. 15,000 · 1 year NRs. 28,000) and Kickboxing Classes (1 month NRs. 6,000 · 3 months NRs. 15,000 · 6 months NRs. 27,000 · 1 year NRs. 50,000), plus personal training on request.",
+      "Yes — Kickboxing Classes (1 month NRs. 6,000 · 3 months NRs. 15,000 · 6 months NRs. 27,000 · 1 year NRs. 50,000), plus personal training on request.",
   },
   {
     question: "Is there parking, and are guests welcome?",

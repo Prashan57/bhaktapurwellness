@@ -3,6 +3,7 @@
 import { InView } from "@/components/motion/InView";
 import { Field, Select, TextArea, TextInput } from "@/components/ui/Field";
 import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
+import { CONTACT } from "@/constants/constants";
 import { FORM_COPY, SECTION_COPY } from "@/constants/copy";
 import { useState, type FormEvent } from "react";
 import { FiCheck, FiSend } from "react-icons/fi";
@@ -10,7 +11,6 @@ import { FiCheck, FiSend } from "react-icons/fi";
 const INTERESTS = [
   "All facilities (full tour)",
   "Combined wellness package",
-  "Dance Classes",
   "Kickboxing Classes",
   "Sauna / Steam / Heated Pool",
   "Locker Membership",
@@ -272,7 +272,7 @@ export function ContactSection() {
                         aria-hidden="true"
                         className="h-2 w-2 rounded-full bg-[#fdd693]"
                       />
-                      Open Mon–Sun: 6:00 AM – 10:00 PM
+                      Open {CONTACT.hours}
                     </p>
                     <button
                       type="submit"

@@ -1,6 +1,7 @@
 "use client";
 
 import { COMMON_COPY, NAV_COPY } from "@/constants/copy";
+import { CONTACT } from "@/constants/constants";
 import { FACILITIES } from "@/data/facilities";
 import Image from "next/image";
 import Link from "next/link";
@@ -433,7 +434,7 @@ export function Navbar() {
                   {COMMON_COPY.bookPeace}
                 </Link>
                 <p className="mt-6 text-center text-xs text-slate-400">
-                  Open daily · 6:00 AM – 10:00 PM · Bhaktapur, Nepal
+                  {CONTACT.hours} · {CONTACT.address}
                 </p>
               </nav>
             </div>
