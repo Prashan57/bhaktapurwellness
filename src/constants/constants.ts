@@ -137,7 +137,7 @@ export const CONTACT = {
     { label: "9851007207", href: "tel:+9779851007207" },
     { label: "+977 9767653780", href: "tel:+9779767653780" },
   ],
-  hours: "Mon–Sun: 6:00 AM – 10:00 PM",
+  hours: "Mon–Sun: 5:00 AM – 10:00 PM",
   address: "Bhaktapur, Nepal",
 };
 

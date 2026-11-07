@@ -1,6 +1,4 @@
 import type { IconType } from "react-icons";
-import type { DurationPlan } from "./membership";
-import { CARDIO_PLANS, DANCE_PLANS, GYM_CARDIO_PLANS, GYM_PLANS, KICKBOXING_PLANS, LOCKER_PLANS, ZUMBA_PLANS } from "./membership";
 import {
   FaAward,
   FaBolt,
@@ -31,6 +29,16 @@ import {
   GiTreeBranch,
 } from "react-icons/gi";
 import { MdSpa, MdWaves } from "react-icons/md";
+import type { DurationPlan } from "./membership";
+import {
+  CARDIO_PLANS,
+  DANCE_PLANS,
+  GYM_CARDIO_PLANS,
+  GYM_PLANS,
+  KICKBOXING_PLANS,
+  LOCKER_PLANS,
+  ZUMBA_PLANS,
+} from "./membership";
 
 export type FacilityFeature = {
   icon: IconType;
@@ -186,10 +194,11 @@ export const FACILITIES: Facility[] = [
       { value: "12", label: "Certified Coaches" },
       { value: "Daily", label: "Group Classes" },
     ],
-    hours: "6:00 AM – 10:00 PM · Daily",
+    hours: "5:00 AM – 9:00 PM · Daily",
     plans: GYM_PLANS,
     plansTitle: "Gym Membership",
-    plansNote: "Train on your terms — pick a duration, upgrade to Extra Premium for sauna, steam, pool, and spa.",
+    plansNote:
+      "Train on your terms — pick a duration, upgrade to Extra Premium for sauna, steam, pool, and spa.",
     planGroups: [
       {
         title: "Cardio Membership",
@@ -264,7 +273,8 @@ export const FACILITIES: Facility[] = [
     hours: "6:00 AM – 10:00 PM · Daily",
     plans: KICKBOXING_PLANS,
     plansTitle: "Kickboxing Class Plans",
-    plansNote: "Dedicated kickboxing coaching — priced separately from dance and gym plans.",
+    plansNote:
+      "Dedicated kickboxing coaching — priced separately from dance and gym plans.",
   },
   {
     slug: "dance",
@@ -322,7 +332,8 @@ export const FACILITIES: Facility[] = [
     hours: "6:00 AM – 10:00 PM · Daily",
     plans: DANCE_PLANS,
     plansTitle: "Dance Class Plans",
-    plansNote: "Four simple durations — pick the rhythm that fits your schedule.",
+    plansNote:
+      "Four simple durations — pick the rhythm that fits your schedule.",
     planGroups: [
       {
         title: "Zumba Membership",
@@ -384,10 +395,10 @@ export const FACILITIES: Facility[] = [
       { value: "6", label: "Dedicated Lanes" },
       { value: "28°C", label: "Water Temp" },
     ],
-    hours: "7:00 AM – 11:00 AM · 1:00 PM – 4:00 PM · 5:00 PM – 9:00 PM",
+    hours: "7:00 AM – 10:00 AM · 4:00 PM – 8:00 PM · Daily",
     pricing: "NRs. 1,000 per session",
     pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
-    slots: ["Morning: 7:00 AM – 11:00 AM", "Afternoon: 1:00 PM – 4:00 PM", "Evening: 5:00 PM – 9:00 PM"],
+    slots: ["Morning: 7:00 AM – 10:00 AM", "Evening: 4:00 PM – 8:00 PM"],
   },
   {
     slug: "spa",
@@ -442,10 +453,9 @@ export const FACILITIES: Facility[] = [
       { value: "8", label: "Signature Rituals" },
       { value: "1-1", label: "Private Bookings" },
     ],
-    hours: "7:00 AM – 11:00 AM · 1:00 PM – 4:00 PM · 5:00 PM – 9:00 PM",
+    hours: "10:00 AM – 7:00 PM · Daily",
     pricing: "NRs. 1,000 per session",
     pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
-    slots: ["Morning: 7:00 AM – 11:00 AM", "Afternoon: 1:00 PM – 4:00 PM", "Evening: 5:00 PM – 9:00 PM"],
   },
   {
     slug: "jacuzzi",
@@ -503,12 +513,16 @@ export const FACILITIES: Facility[] = [
     hours: "7:00 AM – 11:00 AM · 1:00 PM – 4:00 PM · 5:00 PM – 9:00 PM",
     pricing: "NRs. 1,000 per session",
     pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
-    slots: ["Morning: 7:00 AM – 11:00 AM", "Afternoon: 1:00 PM – 4:00 PM", "Evening: 5:00 PM – 9:00 PM"],
+    slots: [
+      "Morning: 7:00 AM – 11:00 AM",
+      "Afternoon: 1:00 PM – 4:00 PM",
+      "Evening: 5:00 PM – 9:00 PM",
+    ],
   },
   {
     slug: "beauty-salon",
-    shortName: "Salon",
-    name: "Beauty & Salon Studio",
+    shortName: "Parlour",
+    name: "Beauty Parlour & Salon",
     tag: "Glow & Grooming",
     tagline: "Glow From Within",
     description:
@@ -537,8 +551,7 @@ export const FACILITIES: Facility[] = [
       {
         icon: MdSpa,
         title: "Skincare Rituals",
-        description:
-          "Facials, masks, and treatments tailored to your skin.",
+        description: "Facials, masks, and treatments tailored to your skin.",
       },
       {
         icon: FaAward,
@@ -558,7 +571,120 @@ export const FACILITIES: Facility[] = [
       { value: "5", label: "Expert Stylists" },
       { value: "1-1", label: "Personal Care" },
     ],
-    hours: "9:00 AM – 8:00 PM · Daily",
+    hours: "10:00 AM – 7:00 PM · Daily",
+  },
+  {
+    slug: "cafeteria",
+    shortName: "Cafeteria",
+    name: "Wellness Cafeteria",
+    tag: "Everyday Fuel",
+    tagline: "Fresh, Quick, Wholesome",
+    description:
+      "A bright, casual cafeteria serving fresh juices, smoothies, whole-grain snacks, and wholesome plates throughout the day.",
+    longDescription:
+      "Tucked at the heart of the sanctuary, our cafeteria is the everyday fuel stop between your training and your rituals. Everything on the counter is made fresh — cold-pressed juices, protein smoothies, wraps, salads, and wholesome snacks that keep you energized without weighing you down. Grab a quick bite after a workout or settle in with friends over coffee and light plates. Simple, honest food prepared daily.",
+    icon: GiFruitBowl,
+    image: "/images/gallery/healthy-food.jpg",
+    gallery: [
+      "/images/gallery/healthy-food.jpg",
+      "/images/web/restaurant-plate.jpg",
+      "/images/gallery/outdoor-activity.jpg",
+    ],
+    highlights: [
+      "Cold-pressed juices & smoothies",
+      "Healthy snacks, salads & wraps",
+      "Quick counter service all day",
+    ],
+    features: [
+      {
+        icon: GiFruitBowl,
+        title: "Fresh Juices",
+        description:
+          "Cold-pressed fruit and vegetable juices made to order every day.",
+      },
+      {
+        icon: FaLeaf,
+        title: "Wholesome Snacks",
+        description:
+          "Salads, wraps, and whole-grain bites prepared fresh in-house.",
+      },
+      {
+        icon: FaBolt,
+        title: "Post-Workout Fuel",
+        description:
+          "Protein smoothies and recovery plates tailored to your training.",
+      },
+      {
+        icon: FaClock,
+        title: "All-Day Service",
+        description:
+          "Open from early morning to evening — drop in whenever you refuel.",
+      },
+    ],
+    stats: [
+      { value: "15+", label: "Juice & Smoothies" },
+      { value: "Fresh", label: "Made Daily" },
+      { value: "Daily", label: "Open All Week" },
+    ],
+    hours: "7:00 AM – 9:00 PM · Daily",
+  },
+  {
+    slug: "sauna-steam",
+    shortName: "Sauna Steam",
+    name: "Himalayan Sauna & Steam",
+    tag: "Heat Therapy",
+    tagline: "Sweat, Reset, Renew",
+    description:
+      "Dedicated Himalayan salt sauna and aromatic steam sessions in structured morning and evening windows for deep heat therapy.",
+    longDescription:
+      "Our Himalayan sauna and steam zone is where heat therapy works its quiet magic. Salt-lined sauna warmth eases deep muscle tension while the aromatic steam room opens airways and renews the skin. Sessions run in dedicated morning and evening windows so every guest enjoys the quiet heat undisturbed — the perfect companion to a workout or a spa ritual. One session covers sauna, steam, and the heated pool.",
+    icon: GiHotSurface,
+    image: "/images/web/sauna-steam.jpg",
+    gallery: [
+      "/images/web/sauna-steam.jpg",
+      "/images/web/spa-ritual.jpg",
+      "/images/gallery/meditation.jpg",
+    ],
+    highlights: [
+      "Himalayan salt-lined sauna",
+      "Aromatic herbal steam room",
+      "Structured morning & evening sessions",
+    ],
+    features: [
+      {
+        icon: GiHotSurface,
+        title: "Salt Sauna",
+        description:
+          "Dry Himalayan salt heat that relaxes muscles and clears the mind.",
+      },
+      {
+        icon: FaSpa,
+        title: "Steam Room",
+        description:
+          "Aromatic steam and hydrotherapy for deep cellular renewal.",
+      },
+      {
+        icon: FaClock,
+        title: "Set Sessions",
+        description:
+          "Structured morning and evening windows for an undisturbed ritual.",
+      },
+      {
+        icon: FaHandHoldingHeart,
+        title: "Detox & Recovery",
+        description:
+          "Regular heat sessions that support circulation and recovery.",
+      },
+    ],
+    stats: [
+      { value: "2", label: "Session Windows" },
+      { value: "Daily", label: "Open All Week" },
+      { value: "1-1", label: "Add-On to Spa" },
+    ],
+    hours: "7:00 AM – 10:00 AM · 4:00 PM – 8:00 PM · Daily",
+    pricing: "NRs. 1,000 per session",
+    pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
+    slots: ["Morning: 7:00 AM – 10:00 AM", "Evening: 4:00 PM – 8:00 PM"],
   },
 ];
 

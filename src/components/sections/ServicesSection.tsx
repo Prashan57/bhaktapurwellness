@@ -98,8 +98,7 @@ const FACILITIES: ServiceFacility[] = [
     featured: false,
     href: "/facilities/pool",
     image: "/images/web/pool-lanes.jpg",
-    pricingHint:
-      "NRs. 1,000 per session · 7 AM – 11 AM / 1 PM – 4 PM / 5 PM – 9 PM",
+    pricingHint: "NRs. 1,000 per session · 7–10 AM / 4–8 PM",
   },
   {
     id: "spa",
@@ -115,12 +114,27 @@ const FACILITIES: ServiceFacility[] = [
     featured: false,
     href: "/facilities/spa",
     image: "/images/web/spa-ritual.jpg",
-    pricingHint:
-      "NRs. 1,000 per session · 7 AM – 11 AM / 1 PM – 4 PM / 5 PM – 9 PM",
+    pricingHint: "NRs. 1,000 per session · treatments 10 AM – 7 PM",
+  },
+  {
+    id: "sauna-steam",
+    name: "Himalayan Sauna & Steam",
+    tag: "Heat Therapy",
+    description:
+      "Salt sauna and aromatic steam sessions in dedicated morning and evening windows.",
+    highlights: [
+      "Himalayan salt-lined sauna",
+      "Aromatic herbal steam room",
+      "Morning & evening sessions",
+    ],
+    featured: false,
+    href: "/facilities/sauna-steam",
+    image: "/images/web/sauna-steam.jpg",
+    pricingHint: "NRs. 1,000 per session · 7–10 AM / 4–8 PM",
   },
   {
     id: "beauty-salon",
-    name: "Beauty & Salon Studio",
+    name: "Beauty Parlour & Salon",
     tag: "Glow & Grooming",
     description:
       "Expert styling, skincare, and treatments that leave you refreshed and radiant.",
@@ -147,6 +161,23 @@ const FACILITIES: ServiceFacility[] = [
     featured: false,
     href: "/facilities/restaurant",
     image: "/images/web/restaurant-plate.jpg",
+    pricingHint: "Seasonal menus · 7 AM – 10 PM",
+  },
+  {
+    id: "cafeteria",
+    name: "Wellness Cafeteria",
+    tag: "Everyday Fuel",
+    description:
+      "Fresh juices, smoothies, salads, and wholesome snacks — everyday fuel made daily.",
+    highlights: [
+      "Cold-pressed juices & smoothies",
+      "Healthy snacks, salads & wraps",
+      "Quick counter service all day",
+    ],
+    featured: false,
+    href: "/facilities/cafeteria",
+    image: "/images/gallery/healthy-food.jpg",
+    pricingHint: "Fresh daily · 7 AM – 9 PM",
   },
 ];
 
