@@ -37,7 +37,7 @@ export const SECTION_COPY = {
   servicesTitleA: "Designed for Holistic",
   servicesTitleB: "Rejuvenation.",
   servicesIntro:
-    "High-performance gym, pro sparring ring, heated pool, Himalayan sauna, beauty salon, and organic farm-to-table restaurant — one sanctuary.",
+    "High-performance gym, pro sparring ring, heated pool, Himalayan sauna, beauty parlour, and a 360°-view restaurant — one sanctuary.",
   pricingEyebrow: "Membership Packages & Special Offers",
   pricingTitleA: "One Package,",
   pricingTitleB: "Complete Wellness.",

@@ -71,7 +71,7 @@ export function AboutSection() {
                 Relax, refresh, and take care of yourself.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Gym, classes, heated pool, sauna, steam, locker, spa, and organic dining — planned around
+                Gym, classes, heated pool, sauna, steam, locker, spa, and dining — planned around
                 your routine, not the other way around.
               </p>
               <a

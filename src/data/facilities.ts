@@ -2,12 +2,16 @@ import type { IconType } from "react-icons";
 import {
   FaAward,
   FaBolt,
+  FaBroom,
+  FaCalendarAlt,
   FaClock,
   FaDumbbell,
+  FaEye,
   FaHandHoldingHeart,
   FaHeart,
   FaLeaf,
   FaShieldAlt,
+  FaSmile,
   FaSpa,
   FaSwimmer,
   FaUmbrellaBeach,
@@ -25,7 +29,6 @@ import {
   GiMeditation,
   GiPunch,
   GiScissors,
-  GiTreeBranch,
 } from "react-icons/gi";
 import { MdSpa } from "react-icons/md";
 import type { DurationPlan } from "./membership";
@@ -86,13 +89,13 @@ export const FACILITIES: Facility[] = [
   {
     slug: "restaurant",
     shortName: "Restaurant",
-    name: "Organic Restaurant",
-    tag: "Farm-to-Table",
+    name: "Restaurant",
+    tag: "Dining & Events",
     tagline: "Nourish, Mindfully",
     description:
-      "Seasonal Nepali and international dishes crafted from local organic produce — nourishment that celebrates mindful eating.",
+      "Dine above the valley — a 360° panoramic view, professional chefs, and an open kitchen, with event management and a meeting hall on-site.",
     longDescription:
-      "Every plate tells the story of the valley. Our organic restaurant pairs the freshest local produce with skilled, mindful cooking to create seasonal Nepali and international dishes that fuel performance and feed the soul. From a post-workout juice bar to relaxed al-fresco dining beneath open skies, this is food that celebrates where it comes from — and how it makes you feel.",
+      "Every plate is prepared in full view. Our restaurant pairs professional chefs with an open kitchen, a spotlessly clean dining space, and a friendly, welcoming environment — all wrapped in a 360° panoramic view of the valley. Planning a celebration or a corporate gathering? Our on-site event management and meeting hall handle everything from setup to service, and the included cafeteria keeps quick bites and refreshments always within reach.",
     icon: FaUtensils,
     image: "/images/gallery/healthy-food.jpg",
     gallery: [
@@ -101,40 +104,64 @@ export const FACILITIES: Facility[] = [
       "/images/gallery/outdoor-activity.jpg",
     ],
     highlights: [
-      "Seasonal farm-to-table menu",
-      "Post-workout nutrition & juice bar",
-      "Relaxed al-fresco dining ambience",
+      "360° panoramic view",
+      "Professional chefs & open kitchen",
+      "Event management & meeting hall on-site",
     ],
     features: [
       {
-        icon: FaLeaf,
-        title: "Farm-to-Table",
+        icon: FaEye,
+        title: "360° View",
         description:
-          "Local organic produce, seasonal menus, and honest cooking from farm to fork.",
+          "A full panoramic view that circles the dining space in every direction.",
       },
       {
-        icon: GiFruitBowl,
-        title: "Juice & Smoothie Bar",
+        icon: FaUserTie,
+        title: "Professional Chefs",
         description:
-          "Cold-pressed juices and protein smoothies made to order for daily fuel.",
+          "Skilled chefs preparing every dish with care and consistency.",
       },
       {
         icon: GiForkKnifeSpoon,
-        title: "Performance Plates",
+        title: "Open Kitchen",
         description:
-          "Chef-built meals tailored to your training and recovery goals.",
+          "Watch your food being prepared right in front of you.",
       },
       {
-        icon: GiTreeBranch,
-        title: "Al-Fresco Dining",
+        icon: FaBroom,
+        title: "Cleanliness",
         description:
-          "Breathe the valley air on our serene outdoor dining terrace.",
+          "A spotless dining space, maintained throughout the day.",
+      },
+      {
+        icon: FaCalendarAlt,
+        title: "Event Management",
+        description:
+          "Celebrations and corporate events planned and handled end to end.",
+      },
+      {
+        icon: FaUsers,
+        title: "Meeting Hall",
+        description:
+          "An on-site hall ready for meetings, functions, and gatherings.",
+      },
+      {
+        icon: FaSmile,
+        title: "Friendly Environment",
+        description:
+          "A warm, welcoming atmosphere for every guest, every day.",
+      },
+      {
+        icon: GiFruitBowl,
+        title: "Cafeteria Included",
+        description:
+          "A cafeteria on-site for quick bites, drinks, and refreshments.",
       },
     ],
     stats: [
-      { value: "100%", label: "Organic Sourcing" },
-      { value: "Daily", label: "Seasonal Menus" },
-      { value: "12+", label: "Juice Combos" },
+      { value: "360°", label: "Panoramic View" },
+      { value: "Open", label: "Kitchen" },
+      { value: "Events", label: "Managed On-Site" },
     ],
     hours: "7:00 AM – 10:00 PM · Daily",
   },
@@ -145,9 +172,9 @@ export const FACILITIES: Facility[] = [
     tag: "Strength & Cardio",
     tagline: "Train Like an Athlete",
     description:
-      "A fully equipped training floor where strength, endurance, and technique meet — ready for everything from heavy lifts to high-intensity circuits.",
+      "A fully equipped training floor with licensed trainers and one-on-one personal training — kept clean, and run in a friendly yet professional environment.",
     longDescription:
-      "Our high-performance gym is built for serious progress at every level. From dedicated heavy-lifting platforms and full free-weight zones to a comprehensive cardio suite, every corner of the floor is engineered to help you move better, recover faster, and feel unstoppable. Certified personal trainers are always on hand to sharpen your form, structure your program, and keep you accountable toward your goals.",
+      "Our gym is built around real progress at every level. Licensed trainers and dedicated personal coaching guide every session, while a complete range of modern equipment covers strength, cardio, and conditioning work. The floor is kept spotlessly clean, and the atmosphere stays friendly yet professional — welcoming for first-timers and challenging enough for seasoned athletes.",
     icon: FaDumbbell,
     image: "/images/web/gym-floor.jpg",
     gallery: [
@@ -156,40 +183,46 @@ export const FACILITIES: Facility[] = [
       "/images/gallery/zumba.jpg",
     ],
     highlights: [
-      "State-of-the-art strength & cardio equipment",
-      "Certified personal trainers on the floor",
-      "Dedicated functional & HIIT zone",
+      "Licensed trainers on the floor",
+      "One-on-one personal training",
+      "Fully equipped, spotless training environment",
     ],
     features: [
       {
         icon: FaDumbbell,
-        title: "Strength Zone",
+        title: "Fully Equipped",
         description:
-          "Racks, platforms, and free weights for heavy lifting and progressive overload.",
-      },
-      {
-        icon: FaHeart,
-        title: "Cardio Suite",
-        description:
-          "Treadmills, bikes, and rowers with heart-rate tracking for endurance work.",
-      },
-      {
-        icon: FaBolt,
-        title: "Functional & HIIT",
-        description:
-          "Turf, sleds, and battle ropes in a dedicated explosive-conditioning space.",
+          "Complete equipment for strength, cardio, and functional training.",
       },
       {
         icon: FaUserTie,
+        title: "Licensed Trainers",
+        description:
+          "Certified, licensed trainers guiding every session with proper form.",
+      },
+      {
+        icon: FaHeart,
         title: "Personal Training",
         description:
-          "One-on-one certified coaching, program design, and progress tracking.",
+          "One-on-one coaching and programs built around your goals.",
+      },
+      {
+        icon: FaBroom,
+        title: "Cleanliness",
+        description:
+          "Spotless equipment and floors, maintained every day.",
+      },
+      {
+        icon: FaSmile,
+        title: "Friendly & Professional",
+        description:
+          "A welcoming environment run with professional discipline.",
       },
     ],
     stats: [
-      { value: "40+", label: "Training Stations" },
-      { value: "12", label: "Certified Coaches" },
-      { value: "Daily", label: "Group Classes" },
+      { value: "Licensed", label: "Trainers" },
+      { value: "1-on-1", label: "Personal Training" },
+      { value: "Fully", label: "Equipped Floor" },
     ],
     hours: "5:00 AM – 9:00 PM · Daily",
     plans: GYM_PLANS,
@@ -281,7 +314,7 @@ export const FACILITIES: Facility[] = [
     description:
       "A year-round indoor heated pool for lap swimming, aquatic recovery, and leisurely unwinding in total comfort.",
     longDescription:
-      "Plunge into crystal-clear, climate-controlled water any day of the year. Our indoor heated pool is perfect for morning laps, gentle aquatic recovery, and family-friendly afternoons alike. Dedicated lanes keep lap swimmers moving freely while the shallow leisure zone welcomes beginners — all finished with premium locker rooms and organic towel service.",
+      "Plunge into crystal-clear, climate-controlled water any day of the year. Our indoor heated pool is perfect for morning laps, gentle aquatic recovery, and family-friendly afternoons alike. Dedicated lanes keep lap swimmers moving freely while the shallow leisure zone welcomes beginners — all finished with premium locker rooms and fresh towel service.",
     icon: FaSwimmer,
     image: "/images/web/pool-lanes.jpg",
     gallery: [
@@ -292,7 +325,7 @@ export const FACILITIES: Facility[] = [
     highlights: [
       "Climate-controlled heated water",
       "Dedicated lap lanes & leisure zone",
-      "Locker room & organic towel service",
+      "Locker room & fresh towel service",
     ],
     features: [
       {
@@ -394,9 +427,9 @@ export const FACILITIES: Facility[] = [
     tag: "Glow & Grooming",
     tagline: "Glow From Within",
     description:
-      "Indulge in polished self-care with expert styling, skincare, and wellness treatments designed to leave you refreshed and radiant.",
+      "Certified beauticians delivering expert care in a well-maintained space with a true luxury feel.",
     longDescription:
-      "Our beauty & salon studio is where self-care meets ceremony. From precision haircuts, blowouts, and finishing touches to rejuvenating skincare rituals, our stylists and beauty experts tailor every session to your features and your goals. Sink into our relaxed salon chairs, sip a herbal tea, and emerge polished, radiant, and completely at ease.",
+      "Our beauty parlour pairs certified beauticians with a well-maintained space that feels quietly luxurious. Every session is delivered with precision, care, and a personal touch — so you settle in, unwind, and leave refreshed, polished, and completely at ease.",
     icon: GiScissors,
     image: "/images/web/salon-chair.jpg",
     gallery: [
@@ -405,38 +438,33 @@ export const FACILITIES: Facility[] = [
       "/images/gallery/wellness-retreat.jpg",
     ],
     highlights: [
-      "Hair styling, blowouts & finishing touches",
-      "Skincare & beauty treatments",
-      "Relaxing salon experience with premium care",
+      "Certified beauticians",
+      "Well-maintained, luxury feel",
+      "Attentive, personalized care",
     ],
     features: [
       {
-        icon: GiScissors,
-        title: "Hair Styling",
+        icon: FaAward,
+        title: "Certified Beauticians",
         description:
-          "Cuts, color, blowouts, and occasion-ready finishing touches.",
+          "Trained, certified professionals for hair, skin, and beauty care.",
       },
       {
         icon: MdSpa,
-        title: "Skincare Rituals",
-        description: "Facials, masks, and treatments tailored to your skin.",
-      },
-      {
-        icon: FaAward,
-        title: "Premium Products",
+        title: "Luxury Ambience",
         description:
-          "Professional-grade products selected for every hair and skin type.",
+          "A well-maintained space finished with a refined, luxury feel.",
       },
       {
         icon: FaClock,
-        title: "Appointments",
+        title: "Personalized Care",
         description:
-          "Flexible scheduling with minimal wait and attentive service.",
+          "Attentive one-on-one service, tailored to every guest.",
       },
     ],
     stats: [
-      { value: "10+", label: "Beauty Services" },
-      { value: "5", label: "Expert Stylists" },
+      { value: "Certified", label: "Beauticians" },
+      { value: "Luxury", label: "Well-Maintained Feel" },
       { value: "1-1", label: "Personal Care" },
     ],
     hours: "10:00 AM – 7:00 PM · Daily",
@@ -448,9 +476,9 @@ export const FACILITIES: Facility[] = [
     tag: "Everyday Fuel",
     tagline: "Fresh, Quick, Wholesome",
     description:
-      "A bright, casual cafeteria serving fresh juices, smoothies, whole-grain snacks, and wholesome plates throughout the day.",
+      "A bright, casual cafeteria serving fresh juices, snacks, and wholesome plates throughout the day.",
     longDescription:
-      "Tucked at the heart of the sanctuary, our cafeteria is the everyday fuel stop between your training and your rituals. Everything on the counter is made fresh — cold-pressed juices, protein smoothies, wraps, salads, and wholesome snacks that keep you energized without weighing you down. Grab a quick bite after a workout or settle in with friends over coffee and light plates. Simple, honest food prepared daily.",
+      "Tucked at the heart of the sanctuary, our cafeteria is the everyday fuel stop between your training and your rituals. Everything on the counter is made fresh — juices, snacks, wraps, and wholesome plates that keep you energized without weighing you down. Grab a quick bite after a workout or settle in with friends over coffee and light plates. Simple, honest food prepared daily.",
     icon: GiFruitBowl,
     image: "/images/gallery/healthy-food.jpg",
     gallery: [
@@ -459,8 +487,8 @@ export const FACILITIES: Facility[] = [
       "/images/gallery/outdoor-activity.jpg",
     ],
     highlights: [
-      "Cold-pressed juices & smoothies",
-      "Healthy snacks, salads & wraps",
+      "Fresh juices & drinks",
+      "Healthy snacks & wraps",
       "Quick counter service all day",
     ],
     features: [
@@ -468,19 +496,19 @@ export const FACILITIES: Facility[] = [
         icon: GiFruitBowl,
         title: "Fresh Juices",
         description:
-          "Cold-pressed fruit and vegetable juices made to order every day.",
+          "Fresh fruit and vegetable juices made to order every day.",
       },
       {
         icon: FaLeaf,
         title: "Wholesome Snacks",
         description:
-          "Salads, wraps, and whole-grain bites prepared fresh in-house.",
+          "Snacks, wraps, and light bites prepared fresh in-house.",
       },
       {
         icon: FaBolt,
         title: "Post-Workout Fuel",
         description:
-          "Protein smoothies and recovery plates tailored to your training.",
+          "Quick refreshments and recovery plates after your training.",
       },
       {
         icon: FaClock,
@@ -490,9 +518,9 @@ export const FACILITIES: Facility[] = [
       },
     ],
     stats: [
-      { value: "15+", label: "Juice & Smoothies" },
       { value: "Fresh", label: "Made Daily" },
       { value: "Daily", label: "Open All Week" },
+      { value: "Quick", label: "Counter Service" },
     ],
     hours: "7:00 AM – 9:00 PM · Daily",
   },

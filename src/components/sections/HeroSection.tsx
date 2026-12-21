@@ -56,11 +56,12 @@ const HERO_IMAGES = [
 
 const SLIDE_DURATION = 6500;
 
-const TRUST_POINTS = [
-  { value: 7, label: "Signature facilities" },
-  { value: "7 Days", label: "Open all week · 6 AM – 10 PM" },
-  { value: "1-on-1", label: "Certified personal coaching" },
-];
+// Commented out — hero trust stats, re-enable to show again.
+// const TRUST_POINTS = [
+//   { value: 7, label: "Signature facilities" },
+//   { value: "7 Days", label: "Open all week · 6 AM – 10 PM" },
+//   { value: "1-on-1", label: "Licensed personal training" },
+// ];
 
 export function HeroSection() {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
@@ -264,6 +265,7 @@ export function HeroSection() {
           </Link>
         </div>
 
+        {/* Commented out — hero trust stats, re-enable to show again.
         <dl
           data-hero-stagger
           className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6"
@@ -279,6 +281,7 @@ export function HeroSection() {
             </div>
           ))}
         </dl>
+        */}
       </div>
 
       {/* Carousel controls */}

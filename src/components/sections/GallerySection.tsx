@@ -6,38 +6,18 @@ import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { Modal } from "@/components/ui/Modal";
 import { StateBlock } from "@/components/ui/StateBlock";
 import { CONFIRM_COPY, SECTION_COPY } from "@/constants/copy";
+import { GALLERY_IMAGES, type GalleryCategory } from "@/data/gallery";
 import { gsap, gsapSetup, isReducedMotion } from "@/lib/gsap";
 import Image from "next/image";
+import Link from "next/link";
 import { MdPhotoLibrary } from "react-icons/md";
 import { HiOutlineZoomIn } from "react-icons/hi";
 
-type Category = "Wellness" | "Facilities" | "Cuisine" | "Outdoors";
+type Category = GalleryCategory;
 
 const CATEGORIES: Array<Category | "All"> = ["All", "Wellness", "Facilities", "Cuisine", "Outdoors"];
 
-type GalleryItem = {
-  id: number;
-  title: string;
-  subtitle: string;
-  category: Category;
-  image: string;
-  span: string;
-};
-
-const galleryItems: GalleryItem[] = [
-  { id: 1, title: "Himalayan Sanctuary", subtitle: "Stillness overlooking the valley", category: "Wellness", image: "/images/gallery/hero.jpg", span: "md:col-span-2 md:row-span-2" },
-  { id: 2, title: "Yoga Sessions", subtitle: "Guided flows for mind & body", category: "Wellness", image: "/images/gallery/yoga-session.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 3, title: "Spa Treatments", subtitle: "Restorative Himalayan rituals", category: "Wellness", image: "/images/gallery/spa-treatment.jpg", span: "md:col-span-1 md:row-span-2" },
-  { id: 4, title: "Fitness Arena", subtitle: "Cardio, strength & boxing", category: "Facilities", image: "/images/gallery/qwe.jpg", span: "md:col-span-2 md:row-span-1" },
-  { id: 5, title: "Open-Air Meditation", subtitle: "Balance under the open sky", category: "Wellness", image: "/images/gallery/meditation.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 6, title: "Zumba & Cardio", subtitle: "High-energy group sessions", category: "Facilities", image: "/images/gallery/zumba.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 7, title: "Wellness Retreat", subtitle: "Rejuvenative group escapes", category: "Wellness", image: "/images/gallery/wellness-retreat.jpg", span: "md:col-span-2 md:row-span-1" },
-  { id: 8, title: "Organic Cuisine", subtitle: "Mindfully-sourced kitchen", category: "Cuisine", image: "/images/gallery/healthy-food.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 9, title: "Outdoor Activities", subtitle: "Trails, air & gentle adventure", category: "Outdoors", image: "/images/gallery/outdoor-activity.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 10, title: "Poolside Calm", subtitle: "Warm water & reflection", category: "Facilities", image: "/images/gallery/bw.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 11, title: "Boxing Corner", subtitle: "Gloves on, world off", category: "Facilities", image: "/images/web/boxing-ring.jpg", span: "md:col-span-1 md:row-span-1" },
-  { id: 12, title: "Salt & Steam", subtitle: "Himalayan heat rituals", category: "Wellness", image: "/images/web/sauna-steam.jpg", span: "md:col-span-1 md:row-span-1" },
-];
+type GalleryItem = (typeof GALLERY_IMAGES)[number];
 
 export function GallerySection() {
   const [filter, setFilter] = useState<Category | "All">("All");
@@ -46,7 +26,7 @@ export function GallerySection() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   const visibleItems = useMemo(
-    () => (filter === "All" ? galleryItems : galleryItems.filter((i) => i.category === filter)),
+    () => (filter === "All" ? GALLERY_IMAGES : GALLERY_IMAGES.filter((i) => i.category === filter)),
     [filter],
   );
 
@@ -148,6 +128,16 @@ export function GallerySection() {
         <p aria-live="polite" className="sr-only">
           Showing {visibleItems.length} photos{filter !== "All" ? ` in ${filter}` : ""}.
         </p>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/gallery"
+            className="inline-flex items-center gap-2 rounded-lg text-xs font-bold uppercase tracking-[0.2em] text-[#fdd693] transition-colors hover:text-[#fff0d0]"
+          >
+            View Full Gallery
+            <HiOutlineZoomIn aria-hidden="true" className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
 
       <Modal

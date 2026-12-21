@@ -13,7 +13,7 @@ export const CONTACT_INTERESTS = [
   "Heated Pool",
   "Spa",
   "Cafeteria",
-  "Organic Restaurant",
+  "Restaurant",
 ] as const;
 
 /** Validation rules for every contact-form field. */
