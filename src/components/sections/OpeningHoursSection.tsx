@@ -4,8 +4,7 @@ import {
   GradientText,
   SectionHeader,
 } from "@/components/ui/SectionHeader";
-import { FaClock } from "react-icons/fa";
-import { FaArrowRight } from "react-icons/fa";
+import { FaArrowRight, FaClock } from "react-icons/fa";
 
 type HourRow = {
   service: string;
@@ -15,14 +14,54 @@ type HourRow = {
 };
 
 const OPENING_HOURS: HourRow[] = [
-  { service: "Gym", time: "5:00 AM – 9:00 PM", days: "Daily", href: "/facilities/gym" },
-  { service: "Boxing", time: "6:00 AM – 10:00 PM", days: "Daily", href: "/facilities/boxing" },
-  { service: "Restaurant", time: "7:00 AM – 10:00 PM", days: "Daily", href: "/facilities/restaurant" },
-  { service: "Cafeteria", time: "7:00 AM – 9:00 PM", days: "Daily", href: "/facilities/cafeteria" },
-  { service: "Spa", time: "10:00 AM – 7:00 PM", days: "Daily", href: "/facilities/spa" },
-  { service: "Parlour", time: "10:00 AM – 7:00 PM", days: "Daily", href: "/facilities/beauty-salon" },
-  { service: "Sauna Steam", time: "7:00 – 10:00 AM · 4:00 – 8:00 PM", days: "Daily", href: "/facilities/sauna-steam" },
-  { service: "Heated Pool", time: "7:00 – 10:00 AM · 4:00 – 8:00 PM", days: "Daily", href: "/facilities/pool" },
+  {
+    service: "Gym",
+    time: "5:00 AM – 9:00 PM (Sat: 5:00 AM - 7:00 PM)",
+    days: "Sun-Fri / Sat",
+    href: "/facilities/gym",
+  },
+  {
+    service: "Boxing",
+    time: "6:00 AM – 10:00 PM",
+    days: "Daily",
+    href: "/facilities/boxing",
+  },
+  {
+    service: "Restaurant",
+    time: "7:00 AM – 10:00 PM",
+    days: "Daily",
+    href: "/facilities/restaurant",
+  },
+  {
+    service: "Cafeteria",
+    time: "7:00 AM – 9:00 PM",
+    days: "Daily",
+    href: "/facilities/cafeteria",
+  },
+  {
+    service: "Spa",
+    time: "10:00 AM – 7:00 PM",
+    days: "Daily",
+    href: "/facilities/spa",
+  },
+  {
+    service: "Parlour",
+    time: "10:00 AM – 7:00 PM",
+    days: "Daily",
+    href: "/facilities/beauty-salon",
+  },
+  {
+    service: "Sauna Steam",
+    time: "7:00 – 10:00 AM · 4:00 – 8:00 PM",
+    days: "Daily",
+    href: "/facilities/sauna-steam",
+  },
+  {
+    service: "Heated Pool",
+    time: "7:00 – 10:00 AM · 4:00 – 8:00 PM",
+    days: "Daily",
+    href: "/facilities/pool",
+  },
 ];
 
 export function OpeningHoursSection() {
@@ -53,13 +92,15 @@ export function OpeningHoursSection() {
               Plan Your <GradientText>Visit</GradientText>
             </span>
           }
-          intro="Every service is open seven days a week — here is exactly when you can enjoy each one."
+          intro="Every service is open seven days a week: here is exactly when you can enjoy each one."
         />
 
         <InView>
           <div className="overflow-x-auto rounded-3xl border border-[#fdd693]/20 bg-[#041a1b]/90 shadow-[inset_0_1px_0_0_rgba(253,214,147,0.12),0_30px_70px_-20px_rgba(0,0,0,0.75)]">
             <table className="w-full min-w-[560px] border-collapse text-left">
-              <caption className="sr-only">Service opening and closing times</caption>
+              <caption className="sr-only">
+                Service opening and closing times
+              </caption>
               <thead>
                 <tr className="border-b border-[#fdd693]/20 bg-[#0a4243]/60">
                   <th

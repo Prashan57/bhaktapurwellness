@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-/** Styled 404 — dead routes land here, never on a bare default page. */
+/** Styled 404 - dead routes land here, never on a bare default page. */
 export default function NotFound() {
   return (
     <section aria-labelledby="notfound-heading" className="section section-base">

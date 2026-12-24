@@ -24,8 +24,8 @@ export const COLORS = {
   text: {
     primary: "#ffffff",
     secondary: "rgba(255,255,255,0.85)",
-    muted: "#cbd5e1", // slate-300 — minimum body contrast on dark teal
-    faint: "#94a3b8", // slate-400 — decorative / meta only, never body copy
+    muted: "#cbd5e1", // slate-300 - minimum body contrast on dark teal
+    faint: "#94a3b8", // slate-400 - decorative / meta only, never body copy
     accent: "#fdd693",
     accentStrong: "#fff0d0",
     onAccent: "#0a4243",

@@ -46,8 +46,8 @@ export function AboutSection() {
           <InView delay={120} className="h-full">
             <figure className="card group relative h-72 overflow-hidden p-0 sm:h-80">
               <Image
-                src="/images/web/meditation-deck.jpg"
-                alt={IMAGE_ALT["/images/web/meditation-deck.jpg"]}
+                src="/images/web/gym-floor.jpg"
+                alt={IMAGE_ALT["/images/web/gym-floor.jpg"]}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"
@@ -56,7 +56,7 @@ export function AboutSection() {
               <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041a1b]/85 via-transparent to-transparent" />
               <figcaption className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
                 <span className="rounded-full border border-[#fdd693]/30 bg-black/45 px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[#fdd693] backdrop-blur-md">
-                  Sunrise practice deck
+                  Gym &amp; training floor
                 </span>
                 <span className="rounded-full bg-[#fdd693] px-4 py-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-[#0a4243]">
                   Open Daily
@@ -72,7 +72,7 @@ export function AboutSection() {
                 Relax, refresh, and take care of yourself.
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Gym, classes, heated pool, sauna, steam, locker, spa, and dining — planned around
+                Gym with Zumba and diet plan support, boxing, heated pool, sauna, steam, locker, spa, and dining: planned around
                 your routine, not the other way around.
               </p>
               <a

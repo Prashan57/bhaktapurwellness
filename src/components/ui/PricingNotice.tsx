@@ -2,7 +2,7 @@ import { FiInfo } from "react-icons/fi";
 import { COMMON_COPY } from "@/constants/copy";
 
 /**
- * Subtle pricing footnote — informational only, never an error/warning
+ * Subtle pricing footnote - informational only, never an error/warning
  * look. Render below pricing card grids and near membership footers.
  */
 export function PricingNotice({ className = "" }: { className?: string }) {

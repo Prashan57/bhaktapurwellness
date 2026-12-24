@@ -2,13 +2,14 @@ import { z } from "zod";
 
 /** Select options for the facility interest used by the contact form. */
 export const CONTACT_INTERESTS = [
-  "All facilities (full tour)",
+  "Gym & Personal Training",
+  "Zumba Classes",
   "Combined wellness package",
+  "All facilities (full tour)",
   "Kickboxing Classes",
   "Sauna / Steam / Heated Pool",
   "Locker Membership",
   "VIP Special Packages",
-  "Gym & Personal Training",
   "Pro Boxing",
   "Heated Pool",
   "Spa",

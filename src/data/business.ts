@@ -7,7 +7,7 @@ export const BUSINESS = {
   legalName: "Bhaktapur Wellness Complex",
   tagline: "Gym, Restaurant, Parlour & Spa",
   description:
-    "Bhaktapur Wellness — Gym, Restaurant, Parlour & Spa. Your sanctuary combining a high-performance gym, boxing ring, heated swimming pool, luxury spa, and a restaurant with 360° views and an open kitchen.",
+    "Bhaktapur Wellness: Gym, Restaurant, Parlour & Spa. Your sanctuary combining a high-performance gym, boxing ring, heated pool, luxury spa, and a restaurant with 360° views and an open kitchen.",
   address: {
     street: "Kaushaltar-03",
     locality: "Madhyapur Thimi",

@@ -14,7 +14,7 @@ export function MatterportSection() {
           Discover the <GradientText>Space</GradientText>
         </h2>
         <p className="mt-3 max-w-2xl text-sm text-slate-300 sm:text-base">
-          Walk through our signature retreat with an interactive 3D tour — drag to look around.
+          Walk through our signature retreat with an interactive 3D tour. Drag to look around.
         </p>
       </div>
 

@@ -1,4 +1,4 @@
-// Motion tokens — short, subtle, interruptible. Anything animated
+// Motion tokens - short, subtle, interruptible. Anything animated
 // should use transform/opacity only and respect reduced motion.
 
 export const MOTION = {

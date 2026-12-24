@@ -16,7 +16,7 @@ import { HiOutlineZoomIn } from "react-icons/hi";
 
 type Category = GalleryCategory;
 
-const CATEGORIES: Array<Category | "All"> = ["All", "Wellness", "Facilities", "Cuisine", "Outdoors"];
+const CATEGORIES: Array<Category | "All"> = ["All", "Wellness", "Facilities", "Cuisine"];
 
 type GalleryItem = (typeof GALLERY_IMAGES)[number];
 
@@ -161,7 +161,6 @@ function categoryTone(category: Category) {
     case "Wellness": return "border-[#fdd693]/40 text-[#fdd693]";
     case "Facilities": return "border-[#7fe0c8]/40 text-[#7fe0c8]";
     case "Cuisine": return "border-[#f3be6a]/40 text-[#f3be6a]";
-    case "Outdoors": return "border-[#9bd88f]/40 text-[#9bd88f]";
     default: return "border-[#fdd693]/40 text-[#fdd693]";
   }
 }
@@ -172,7 +171,7 @@ function GalleryCard({ item, index, onOpen }: { item: GalleryItem; index: number
       type="button"
       className={`group relative overflow-hidden rounded-3xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fdd693] ${item.span}`}
       onClick={onOpen}
-      aria-label={`View ${item.title} — ${item.subtitle}`}
+      aria-label={`View ${item.title}: ${item.subtitle}`}
     >
       <Image
         src={item.image}

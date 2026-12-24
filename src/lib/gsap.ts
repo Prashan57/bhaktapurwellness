@@ -20,7 +20,7 @@ export function isReducedMotion(): boolean {
 }
 
 /**
- * Shared motion language — single source of truth for GSAP tweens.
+ * Shared motion language - single source of truth for GSAP tweens.
  * Transform / opacity only. Short, subtle, interruptible.
  */
 export const GSAP_EASE = "power3.out";

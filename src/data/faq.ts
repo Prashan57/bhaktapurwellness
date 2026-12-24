@@ -1,4 +1,4 @@
-// Single source of truth for homepage frequently asked questions — shared by
+// Single source of truth for homepage frequently asked questions - shared by
 // the visible FAQ accordion and the FAQPage JSON-LD structured data.
 
 export type FaqItem = {
@@ -15,17 +15,17 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Can I try a facility before committing to a membership?",
     answer:
-      "Yes — book a sauna, steam & heated pool session (NRs. 1,000) or a guided tour covering the gym, pro boxing, heated pool, spa & sauna, and restaurant, then decide what fits you best.",
+      "Yes. Book a sauna, steam and heated pool session (NRs. 1,000) or a guided tour covering the gym, pro boxing, heated pool, spa, sauna, and restaurant, then decide what fits you best.",
   },
   {
     question: "What are the opening hours?",
     answer:
-      "Open 7 days a week — Gym 5 AM – 9 PM, Boxing 6 AM – 10 PM, Restaurant 7 AM – 10 PM, Cafeteria 7 AM – 9 PM, Spa 10 AM – 7 PM, Parlour 10 AM – 7 PM, and Sauna/Steam & Heated Pool 7–10 AM and 4–8 PM.",
+      "Open 7 days a week. Gym 5 AM – 9 PM (Sat 5 AM – 7 PM), Boxing 6 AM – 10 PM, Restaurant 7 AM – 10 PM, Cafeteria 7 AM – 9 PM, Spa 10 AM – 7 PM, Parlour 10 AM – 7 PM, and Sauna/Steam & Heated Pool 7–10 AM and 4–8 PM.",
   },
   {
-    question: "Do you run Kickboxing and personal training?",
+    question: "Do you run Kickboxing, Zumba and personal training?",
     answer:
-      "Yes — Kickboxing Classes (1 month NRs. 6,000 · 3 months NRs. 15,000 · 6 months NRs. 27,000 · 1 year NRs. 50,000), plus personal training on request.",
+      "Yes. Kickboxing Classes (1 month NRs. 6,000 · 3 months NRs. 15,000 · 6 months NRs. 27,000 · 1 year NRs. 50,000), Zumba membership (1 month NRs. 2,500 · 3 months NRs. 6,500 · 6 months NRs. 11,500 · 1 year NRs. 22,000), and personal training are available, with professional diet plan support in the gym.",
   },
   {
     question: "Is there parking, and are guests welcome?",
@@ -40,6 +40,6 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Is locker membership the same as gym membership?",
     answer:
-      "No — Locker Membership is separate (1 month NRs. 600 · 3 months NRs. 1,400 · 6 months NRs. 2,600 · 1 year NRs. 3,800). Combined wellness packages already include locker access.",
+      "No. Locker Membership is separate (1 month NRs. 600 · 3 months NRs. 1,400 · 6 months NRs. 2,600 · 1 year NRs. 3,800). Combined wellness packages already include locker access.",
   },
 ];

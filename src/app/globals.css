@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* Brand — teal depth + gold warmth. Single source of truth. */
+  /* Brand - teal depth + gold warmth. Single source of truth. */
   --brand-teal-darkest: #041a1b;
   --brand-teal-deep: #062324;
   --brand-teal: #0a4243;
@@ -73,7 +73,7 @@
         rgba(253, 214, 147, 0.06),
         transparent 70%
       );
-    /* NOTE: no background-attachment: fixed — it forces full-page
+    /* NOTE: no background-attachment: fixed - it forces full-page
        repaints on scroll and is the #1 mobile jank source. */
     overflow-x: clip;
   }
@@ -130,7 +130,7 @@
   .section {
     @apply relative overflow-hidden py-20 text-white md:py-24;
     scroll-margin-top: 5rem;
-    /* NOTE: no content-visibility here — it makes the browser compute
+    /* NOTE: no content-visibility here - it makes the browser compute
        anchor (#contact, #pricing…) positions from estimated sizes,
        so tab clicks land mid-section. Correctness beats the micro-perf. */
   }
@@ -156,7 +156,7 @@
     @apply border-2 border-[#fdd693] text-[#fdd693] hover:bg-[#fdd693] hover:text-[#0a4243] active:scale-[0.98];
   }
 
-  /* Unified card language — backdrop-blur kept light (md, not xl/2xl):
+  /* Unified card language - backdrop-blur kept light (md, not xl/2xl):
      heavy blurs force full-layer repaints on scroll. */
   .card {
     @apply relative overflow-hidden rounded-[1.75rem] border backdrop-blur-md;
@@ -201,7 +201,7 @@
   .border-gold-subtle { border-color: rgba(253, 214, 147, 0.2); }
   .border-teal-subtle { border-color: rgba(24, 85, 86, 0.4); }
 
-  /* Legacy aliases — kept so existing markup keeps working */
+  /* Legacy aliases - kept so existing markup keeps working */
   .forynge-card {
     @apply card;
   }
@@ -226,7 +226,7 @@
       0 25px 50px -12px rgba(0, 0, 0, 0.7);
   }
 
-  /* Floating glass navigation — translucent, blurred, deep shadow */
+  /* Floating glass navigation - translucent, blurred, deep shadow */
   .glass-strong {
     background: rgba(6, 35, 36, 0.45);
     -webkit-backdrop-filter: blur(24px) saturate(1.4);
@@ -236,7 +236,7 @@
       0 18px 50px -12px rgba(0, 0, 0, 0.65);
   }
 
-  /* Magnetic hover — cheap transform-only lift for nav links */
+  /* Magnetic hover - cheap transform-only lift for nav links */
   .magnetic {
     transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, color 220ms ease;
     will-change: transform;
@@ -256,7 +256,7 @@
     }
   }
 
-  /* Single static ambient glow — cheap (transform/opacity only).
+  /* Single static ambient glow - cheap (transform/opacity only).
      Kept small + composited: blur cost scales with element size,
      so these stay narrow and get their own layer. */
   .ambient-glow {
@@ -266,14 +266,14 @@
   }
 }
 
-/* Keyframes — transform/opacity only */
+/* Keyframes - transform/opacity only */
 @keyframes fade-slide {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-slide { animation: fade-slide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
-/* Top navigation progress — indeterminate climb, then snap + fade */
+/* Top navigation progress - indeterminate climb, then snap + fade */
 @keyframes nav-progress-busy {
   from { width: 4%; }
   to { width: 85%; }

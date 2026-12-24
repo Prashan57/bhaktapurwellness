@@ -10,12 +10,12 @@ type AppErrorProps = {
 
 /**
  * Route-level failure state. Renders inside the site layout, so the
- * navbar, theme, and CSS stay intact — a thrown render error degrades
+ * navbar, theme, and CSS stay intact - a thrown render error degrades
  * to this designed panel instead of an unstyled crash page.
  */
 export default function Error({ error, reset }: AppErrorProps) {
   useEffect(() => {
-    // Structured log point — forward to the observability layer.
+    // Structured log point - forward to the observability layer.
     console.error(
       JSON.stringify({
         message: error.message,
@@ -34,7 +34,7 @@ export default function Error({ error, reset }: AppErrorProps) {
           This page hit a snag.
         </h1>
         <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-slate-300">
-          Try again — if it keeps happening, head home and navigate back.
+          Try again. If it keeps happening, head home and navigate back.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button type="button" onClick={() => reset()} className="btn btn-primary">

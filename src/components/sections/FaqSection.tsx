@@ -24,7 +24,7 @@ export function FaqSection() {
             Everything You Need to <GradientText>Know.</GradientText>
           </h2>
           <p className="mt-4 text-base text-slate-300 sm:text-lg">
-            Memberships, facilities, hours, and bookings — still unsure? Just ask us.
+            Memberships, facilities, hours, and bookings still unsure? Just ask us.
           </p>
         </InView>
 

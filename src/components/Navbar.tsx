@@ -20,7 +20,7 @@ const NAV_LINKS = [
 ];
 
 /**
- * Navbar — floating glassmorphic pill navigation with magnetic hover
+ * Navbar - floating glassmorphic pill navigation with magnetic hover
  * and an animated mobile menu. GSAP micro-motion only (transform/opacity),
  * fully skipped when the user prefers reduced motion.
  */
@@ -131,7 +131,7 @@ export function Navbar() {
 
   return (
     <>
-      {/* Floating glass pill — centered, pointer-events pass through outside */}
+      {/* Floating glass pill - centered, pointer-events pass through outside */}
       <div className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
         <header
           ref={headerRef}
@@ -154,7 +154,7 @@ export function Navbar() {
             <Link
               href="/"
               onClick={closeMenu}
-              aria-label="Bhaktapur Wellness — Home"
+              aria-label="Bhaktapur Wellness - Home"
               className="group flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#fdd693]"
             >
               <span className="relative block h-9 w-9 overflow-hidden rounded-full border border-[#fdd693]/60 bg-black/30 shadow-md transition-transform duration-300 group-hover:scale-110 md:h-10 md:w-10">

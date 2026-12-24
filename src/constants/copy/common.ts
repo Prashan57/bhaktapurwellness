@@ -1,4 +1,4 @@
-// Shared microcopy — concise, human, enterprise-appropriate.
+// Shared microcopy - concise, human, enterprise-appropriate.
 // Business meaning is preserved; wording is normalised.
 
 export const COMMON_COPY = {
@@ -37,7 +37,7 @@ export const SECTION_COPY = {
   servicesTitleA: "Designed for Holistic",
   servicesTitleB: "Rejuvenation.",
   servicesIntro:
-    "High-performance gym, pro boxing ring, heated pool, Himalayan sauna, spa, beauty parlour, cafeteria, and a 360°-view restaurant — one sanctuary.",
+    "High-performance gym, pro boxing ring, heated pool, sauna, spa, beauty parlour, cafeteria, and a 360°-view restaurant: one sanctuary.",
   pricingEyebrow: "Membership Packages & Special Offers",
   pricingTitleA: "One Package,",
   pricingTitleB: "Complete Wellness.",

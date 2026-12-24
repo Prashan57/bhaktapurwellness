@@ -13,7 +13,7 @@ import { GiLotus } from "react-icons/gi";
 import { MdWorkspacePremium } from "react-icons/md";
 
 /**
- * Offers page — current package & facility offers straight from
+ * Offers page - current package & facility offers straight from
  * `src/data/offers.ts`. An empty (or null) array renders the shared
  * empty state instead.
  */
@@ -71,7 +71,7 @@ export function OffersPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
               Seasonal discounts, package bundles, and member-only deals
-              across our facilities — all in one place. Claim any offer with a
+              across our facilities, all in one place. Claim any offer with a
               quick message to our team.
             </p>
           </InView>
@@ -98,7 +98,7 @@ export function OffersPage() {
             </h2>
             <p className="mt-4 text-base text-slate-300 sm:text-lg">
               {offers.length > 0
-                ? "Pick an offer and mention it when you book — our team will confirm the details."
+                ? "Pick an offer and mention it when you book; our team will confirm the details."
                 : "Offers appear here as soon as they launch."}
             </p>
           </InView>
@@ -159,9 +159,8 @@ export function OffersPage() {
                   Not After a Deal?
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-[#0a4243]/80 sm:text-base">
-                  Explore every membership plan — gym, cardio, kickboxing,
-                  locker, sauna &amp; pool — and pick the duration that fits
-                  you.
+                  Explore every membership plan, including gym, cardio, Zumba,
+                  kickboxing, locker, sauna and pool, and pick the duration that fits you.
                 </p>
                 <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                   <Link
@@ -190,7 +189,7 @@ export function OffersPage() {
   );
 }
 
-/** One offer card — badge, description, applies-to chips, validity, claim CTA. */
+/** One offer card - badge, description, applies-to chips, validity, claim CTA. */
 function OfferCard({ offer }: { offer: Offer }) {
   return (
     <TiltCard className="h-full">

@@ -1,8 +1,8 @@
 export const RADIUS = {
-  sm: "0.75rem", // 12px — inputs, small badges
-  md: "1.25rem", // 20px — cards (var(--radius-md))
-  lg: "1.75rem", // 28px — panels (var(--radius-lg))
-  xl: "2rem", // 32px — hero cards, pricing
+  sm: "0.75rem", // 12px - inputs, small badges
+  md: "1.25rem", // 20px - cards (var(--radius-md))
+  lg: "1.75rem", // 28px - panels (var(--radius-lg))
+  xl: "2rem", // 32px - hero cards, pricing
   pill: "9999px",
 } as const;
 

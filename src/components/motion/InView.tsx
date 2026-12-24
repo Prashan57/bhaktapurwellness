@@ -11,12 +11,12 @@ type InViewProps = {
   once?: boolean;
   /** Vertical offset before the reveal triggers. */
   rootMargin?: string;
-  /** Travel distance in px. Keep small — minimal motion. */
+  /** Travel distance in px. Keep small - minimal motion. */
   y?: number;
 };
 
 /**
- * GSAP scroll reveal — transform/opacity only, ScrollTrigger-batched,
+ * GSAP scroll reveal - transform/opacity only, ScrollTrigger-batched,
  * disabled entirely when the user prefers reduced motion.
  *
  * Same API as before so every section keeps working unchanged.
@@ -44,7 +44,7 @@ export function InView({
 
     gsapSetup();
 
-    // Start hidden — GSAP owns the transform, so no CSS transition fights.
+    // Start hidden - GSAP owns the transform, so no CSS transition fights.
     gsap.set(node, { opacity: 0, y });
 
     const observer = new IntersectionObserver(

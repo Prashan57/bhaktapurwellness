@@ -20,7 +20,7 @@ import CardFlipSection from "./CardFlipSection";
 // import { LazyMatterportSection } from "./lazy"; // Disabled: uncomment to re-enable the Matterport 3D tour section
 
 /**
- * Homepage facility card. `tag` is required — a missing tag fails the
+ * Homepage facility card. `tag` is required - a missing tag fails the
  * build instead of silently rendering an empty badge.
  */
 type ServiceFacility = {
@@ -41,11 +41,11 @@ const FACILITIES: ServiceFacility[] = [
     name: "High-Performance Gym",
     tag: "Strength & Cardio",
     description:
-      "A fully equipped training floor with licensed trainers and one-on-one personal training in a clean, professional environment.",
+      "A fully equipped training floor with licensed trainers, one-on-one personal training, Zumba sessions, and professional diet plan support.",
     highlights: [
       "Licensed trainers on the floor",
       "One-on-one personal training",
-      "Fully equipped, spotless floor",
+      "Zumba sessions & professional diet plan support",
     ],
     featured: true,
     href: "/facilities/gym",
@@ -73,11 +73,11 @@ const FACILITIES: ServiceFacility[] = [
     name: "Heated Pool",
     tag: "Aquatics",
     description:
-      "Year-round heated pool for laps, recovery, and unwinding.",
+      "Indoor heated pool available in dedicated morning and evening sessions.",
     highlights: [
-      "Climate-controlled heated pool",
-      "Soothing recovery zone",
-      "Locker room & towel service",
+      "Indoor heated pool",
+      "Morning & evening sessions",
+      "Sauna, steam & pool session at NRs. 1,000",
     ],
     featured: false,
     href: "/facilities/pool",
@@ -89,9 +89,9 @@ const FACILITIES: ServiceFacility[] = [
     name: "Luxury Spa & Sauna",
     tag: "Recovery & Rituals",
     description:
-      "Himalayan sauna, steam, and treatment suites for deep restoration.",
+      "Sauna, steam, and treatment suites for deep restoration.",
     highlights: [
-      "Himalayan salt sauna & steam",
+      "Sauna & steam room",
       "Signature massage rituals",
       "Serene recovery lounge",
     ],
@@ -105,10 +105,10 @@ const FACILITIES: ServiceFacility[] = [
     name: "Sauna & Steam",
     tag: "Heat Therapy",
     description:
-      "Salt sauna and aromatic steam sessions in dedicated morning and evening windows.",
+      "Sauna and aromatic steam sessions in dedicated morning and evening windows.",
     highlights: [
-      "Himalayan salt-lined sauna",
-      "Aromatic herbal steam room",
+      "Sauna",
+      "Aromatic steam room",
       "Morning & evening sessions",
     ],
     featured: false,
@@ -136,7 +136,7 @@ const FACILITIES: ServiceFacility[] = [
     name: "Restaurant",
     tag: "Dining & Events",
     description:
-      "A 360° panoramic view, professional chefs, and an open kitchen — with event management and a meeting hall on-site.",
+      "A 360° panoramic view, professional chefs, and an open kitchen, with event management and a meeting hall on-site.",
     highlights: [
       "360° panoramic view",
       "Professional chefs & open kitchen",
@@ -153,7 +153,7 @@ const FACILITIES: ServiceFacility[] = [
     name: "Wellness Cafeteria",
     tag: "Everyday Fuel",
     description:
-      "Fresh juices, snacks, and wholesome plates — everyday fuel made daily.",
+      "Fresh juices, snacks, and wholesome plates: everyday fuel made daily.",
     highlights: [
       "Fresh juices & drinks",
       "Healthy snacks & wraps",
@@ -170,7 +170,7 @@ export function ServicesSection() {
   const [selectedFacility, setSelectedFacility] = useState<string | null>(null);
   const activeFacility = FACILITIES.find((f) => f.id === selectedFacility);
 
-  // Modal links can't scroll directly — the page is scroll-locked while
+  // Modal links can't scroll directly - the page is scroll-locked while
   // the dialog is mounted. Close first, then land on the section.
   const goContact = (e: MouseEvent) => {
     e.preventDefault();
@@ -236,7 +236,7 @@ export function ServicesSection() {
                       <span className="relative -m-7 mb-6 block h-44 overflow-hidden sm:-m-8 sm:h-48">
                         <Image
                           src={facility.image}
-                          alt={`${facility.name} — ${facility.tag}`}
+                          alt={`${facility.name}: ${facility.tag}`}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           loading="lazy"
@@ -297,7 +297,7 @@ export function ServicesSection() {
           <CardFlipSection />
         </div>
 
-        {/* Disabled for now — to re-enable, uncomment the import of
+        {/* Disabled for now - to re-enable, uncomment the import of
             LazyMatterportSection and this block.
         <div className="mt-16">
           <LazyMatterportSection />

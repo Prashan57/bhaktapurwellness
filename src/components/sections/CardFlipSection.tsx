@@ -11,7 +11,7 @@ import { GiLotus } from "react-icons/gi";
 
 const BEN_PERKS = [
   "One card, every facility",
-  "Pool, gym, boxing & sauna",
+  "Gym, pool, boxing & sauna",
   "Dining & training perks",
   "Guest add-ons included",
 ];
@@ -48,7 +48,7 @@ export function CardFlipSection() {
             Every Facility, <GradientText>One Card Away.</GradientText>
           </h2>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
-            Your membership opens every door — gym, pool, boxing, sauna and
+            Your membership opens every door: gym, pool, boxing, sauna and
             dining. Activate the card preview to see what&apos;s inside.
           </p>
 

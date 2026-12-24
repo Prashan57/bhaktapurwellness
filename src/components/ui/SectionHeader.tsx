@@ -7,7 +7,7 @@ type EyebrowProps = {
   className?: string;
 };
 
-/** Small pill label above every section heading — one visual language. */
+/** Small pill label above every section heading - one visual language. */
 export function Eyebrow({ icon, children, className = "" }: EyebrowProps) {
   return (
     <span
@@ -54,7 +54,7 @@ export function SectionHeader({
   );
 }
 
-/** Gold-gradient phrase inside headings — single gradient definition. */
+/** Gold-gradient phrase inside headings - single gradient definition. */
 export function GradientText({ children }: { children: ReactNode }) {
   return (
     <span className="bg-gradient-to-r from-[#fdd693] via-[#fff0d0] to-[#f3be6a] bg-clip-text text-transparent">

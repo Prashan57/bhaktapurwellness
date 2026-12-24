@@ -14,7 +14,7 @@ import { HiOutlineZoomIn } from "react-icons/hi";
 import { GiLotus } from "react-icons/gi";
 
 /**
- * Gallery page — images only. No captions, categories, or filters:
+ * Gallery page - images only. No captions, categories, or filters:
  * a clean grid, hover zoom, and a fullscreen lightbox on click.
  */
 export function GalleryPage() {
@@ -68,7 +68,7 @@ export function GalleryPage() {
       >
         <div className="absolute inset-0" aria-hidden="true">
           <Image
-            src="/images/gallery/meditation.jpg"
+            src="/images/web/gym-floor.jpg"
             alt=""
             fill
             priority

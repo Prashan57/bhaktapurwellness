@@ -1,5 +1,6 @@
 import type { IconType } from "react-icons";
 import {
+  FaAppleAlt,
   FaAward,
   FaBolt,
   FaBroom,
@@ -10,11 +11,11 @@ import {
   FaHandHoldingHeart,
   FaHeart,
   FaLeaf,
+  FaMusic,
   FaShieldAlt,
   FaSmile,
   FaSpa,
   FaSwimmer,
-  FaUmbrellaBeach,
   FaUserTie,
   FaUsers,
   FaUtensils,
@@ -26,7 +27,6 @@ import {
   GiFruitBowl,
   GiHotSurface,
   GiLotus,
-  GiMeditation,
   GiPunch,
   GiScissors,
 } from "react-icons/gi";
@@ -38,6 +38,7 @@ import {
   GYM_PLANS,
   KICKBOXING_PLANS,
   LOCKER_PLANS,
+  ZUMBA_PLANS,
 } from "./membership";
 
 export type FacilityFeature = {
@@ -87,21 +88,121 @@ export type Facility = {
 // the facility overview page, and each dedicated facility page.
 export const FACILITIES: Facility[] = [
   {
+    slug: "gym",
+    shortName: "Gym",
+    name: "High-Performance Gym",
+    tag: "Strength & Cardio",
+    tagline: "Train Like an Athlete",
+    description:
+      "A fully equipped training floor with licensed trainers, one-on-one personal training, Zumba sessions, and professional diet plan support in a clean, friendly yet professional environment.",
+    longDescription:
+      "Our gym is built around real progress at every level. Licensed trainers and dedicated personal coaching guide every session, while a complete range of modern equipment covers strength, cardio, and conditioning work. Zumba sessions add a lively group-cardio option, and professional diet plan support helps members align nutrition with their training goals. The floor is kept spotlessly clean, and the atmosphere stays friendly yet professional: welcoming for first-timers and challenging enough for seasoned athletes.",
+    icon: FaDumbbell,
+    image: "/images/web/gym-floor.jpg",
+    gallery: [
+      "/images/web/gym-floor.jpg",
+      "/images/gallery/qwe.jpg",
+      "/images/gallery/zumba.jpg",
+    ],
+    highlights: [
+      "Licensed trainers on the floor",
+      "One-on-one personal training",
+      "Zumba group sessions",
+      "Professional Diet Plan Support",
+      "Fully equipped, spotless training environment",
+    ],
+    features: [
+      {
+        icon: FaDumbbell,
+        title: "Fully Equipped",
+        description:
+          "Complete equipment for strength, cardio, and functional training.",
+      },
+      {
+        icon: FaUserTie,
+        title: "Licensed Trainers",
+        description:
+          "Certified, licensed trainers guiding every session with proper form.",
+      },
+      {
+        icon: FaHeart,
+        title: "Personal Training",
+        description:
+          "One-on-one coaching and programs built around your goals.",
+      },
+      {
+        icon: FaMusic,
+        title: "Zumba",
+        description:
+          "High-energy group dance workouts that make cardio fun.",
+      },
+      {
+        icon: FaAppleAlt,
+        title: "Professional Diet Plan Support",
+        description:
+          "Professional guidance to align your nutrition with your training goals.",
+      },
+      {
+        icon: FaBroom,
+        title: "Cleanliness",
+        description:
+          "Spotless equipment and floors, maintained every day.",
+      },
+      {
+        icon: FaSmile,
+        title: "Friendly & Professional",
+        description:
+          "A welcoming environment run with professional discipline.",
+      },
+    ],
+    stats: [
+      { value: "Licensed", label: "Trainers" },
+      { value: "1-on-1", label: "Personal Training" },
+      { value: "Fully", label: "Equipped Floor" },
+    ],
+    hours: "5:00 AM – 9:00 PM (Sat: 5:00 AM - 7:00 PM)",
+    plans: GYM_PLANS,
+    plansTitle: "Gym Membership",
+    plansNote:
+      "Train on your terms: pick a duration, upgrade to Extra Premium for sauna, steam, pool, and spa.",
+    planGroups: [
+      {
+        title: "Zumba Membership",
+        note: "High-energy group Zumba sessions, billed by duration.",
+        plans: ZUMBA_PLANS,
+      },
+      {
+        title: "Cardio Membership",
+        note: "Dedicated cardio training with an Extra Premium path to sauna, steam, pool, and spa.",
+        plans: CARDIO_PLANS,
+      },
+      {
+        title: "Gym + Cardio Membership",
+        note: "Combined strength and cardio access. Extra Premium adds sauna, steam, pool, and spa.",
+        plans: GYM_CARDIO_PLANS,
+      },
+      {
+        title: "Locker Membership",
+        note: "Your own secure locker at the gym, separate from gym access and billed by duration.",
+        plans: LOCKER_PLANS,
+      },
+    ],
+  },
+  {
     slug: "restaurant",
     shortName: "Restaurant",
     name: "Restaurant",
     tag: "Dining & Events",
     tagline: "Nourish, Mindfully",
     description:
-      "Dine above the valley — a 360° panoramic view, professional chefs, and an open kitchen, with event management and a meeting hall on-site.",
+      "Dine above the valley with a 360° panoramic view, professional chefs, and an open kitchen, with event management and a meeting hall on-site.",
     longDescription:
-      "Every plate is prepared in full view. Our restaurant pairs professional chefs with an open kitchen, a spotlessly clean dining space, and a friendly, welcoming environment — all wrapped in a 360° panoramic view of the valley. Planning a celebration or a corporate gathering? Our on-site event management and meeting hall handle everything from setup to service, and the included cafeteria keeps quick bites and refreshments always within reach.",
+      "Every plate is prepared in full view. Our restaurant pairs professional chefs with an open kitchen, a spotlessly clean dining space, and a friendly, welcoming environment, all wrapped in a 360° panoramic view of the valley. Planning a celebration or a corporate gathering? Our on-site event management and meeting hall handle everything from setup to service, and the included cafeteria keeps quick bites and refreshments always within reach.",
     icon: FaUtensils,
     image: "/images/gallery/healthy-food.jpg",
     gallery: [
       "/images/gallery/healthy-food.jpg",
       "/images/web/restaurant-plate.jpg",
-      "/images/gallery/outdoor-activity.jpg",
     ],
     highlights: [
       "360° panoramic view",
@@ -166,95 +267,13 @@ export const FACILITIES: Facility[] = [
     hours: "7:00 AM – 10:00 PM · Daily",
   },
   {
-    slug: "gym",
-    shortName: "Gym",
-    name: "High-Performance Gym",
-    tag: "Strength & Cardio",
-    tagline: "Train Like an Athlete",
-    description:
-      "A fully equipped training floor with licensed trainers and one-on-one personal training — kept clean, and run in a friendly yet professional environment.",
-    longDescription:
-      "Our gym is built around real progress at every level. Licensed trainers and dedicated personal coaching guide every session, while a complete range of modern equipment covers strength, cardio, and conditioning work. The floor is kept spotlessly clean, and the atmosphere stays friendly yet professional — welcoming for first-timers and challenging enough for seasoned athletes.",
-    icon: FaDumbbell,
-    image: "/images/web/gym-floor.jpg",
-    gallery: [
-      "/images/web/gym-floor.jpg",
-      "/images/gallery/qwe.jpg",
-      "/images/gallery/zumba.jpg",
-    ],
-    highlights: [
-      "Licensed trainers on the floor",
-      "One-on-one personal training",
-      "Fully equipped, spotless training environment",
-    ],
-    features: [
-      {
-        icon: FaDumbbell,
-        title: "Fully Equipped",
-        description:
-          "Complete equipment for strength, cardio, and functional training.",
-      },
-      {
-        icon: FaUserTie,
-        title: "Licensed Trainers",
-        description:
-          "Certified, licensed trainers guiding every session with proper form.",
-      },
-      {
-        icon: FaHeart,
-        title: "Personal Training",
-        description:
-          "One-on-one coaching and programs built around your goals.",
-      },
-      {
-        icon: FaBroom,
-        title: "Cleanliness",
-        description:
-          "Spotless equipment and floors, maintained every day.",
-      },
-      {
-        icon: FaSmile,
-        title: "Friendly & Professional",
-        description:
-          "A welcoming environment run with professional discipline.",
-      },
-    ],
-    stats: [
-      { value: "Licensed", label: "Trainers" },
-      { value: "1-on-1", label: "Personal Training" },
-      { value: "Fully", label: "Equipped Floor" },
-    ],
-    hours: "5:00 AM – 9:00 PM · Daily",
-    plans: GYM_PLANS,
-    plansTitle: "Gym Membership",
-    plansNote:
-      "Train on your terms — pick a duration, upgrade to Extra Premium for sauna, steam, pool, and spa.",
-    planGroups: [
-      {
-        title: "Cardio Membership",
-        note: "Dedicated cardio training with an Extra Premium path to sauna, steam, pool, and spa.",
-        plans: CARDIO_PLANS,
-      },
-      {
-        title: "Gym + Cardio Membership",
-        note: "Combined strength and cardio access — Extra Premium adds sauna, steam, pool, and spa.",
-        plans: GYM_CARDIO_PLANS,
-      },
-      {
-        title: "Locker Membership",
-        note: "Your own secure locker at the gym — separate from gym access, billed by duration.",
-        plans: LOCKER_PLANS,
-      },
-    ],
-  },
-  {
     slug: "boxing",
     shortName: "Boxing",
     name: "Pro Boxing",
     tag: "Boxing & Martial Arts",
     tagline: "Unleash Your Fighter",
     description:
-      "Train like a fighter in our dedicated boxing studio — regulation sparring ring, heavy bags, and coached sessions for every level.",
+      "Train like a fighter in our dedicated boxing studio with a regulation sparring ring, heavy bags, and coached sessions for every level.",
     longDescription:
       "Step into the ring and channel your intensity into craft. Our dedicated boxing studio features a regulation-size sparring ring, a heavy bag alley, and floor-to-ceiling striking stations, with programs led by seasoned martial arts coaches. Whether you are stepping in for your first class or preparing for a fight, every session builds the discipline, conditioning, and confidence that boxing is famous for.",
     icon: GiBoxingGlove,
@@ -283,7 +302,7 @@ export const FACILITIES: Facility[] = [
           "A full row of heavy bags, speed bags, and pads for technical work.",
       },
       {
-        icon: GiMeditation,
+        icon: FaBolt,
         title: "Focus & Footwork",
         description:
           "Shadow, mitt, and movement drills that sharpen timing and agility.",
@@ -303,18 +322,18 @@ export const FACILITIES: Facility[] = [
     hours: "6:00 AM – 10:00 PM · Daily",
     plans: KICKBOXING_PLANS,
     plansTitle: "Kickboxing Class Plans",
-    plansNote: "Dedicated kickboxing coaching — priced separately from gym plans.",
+    plansNote: "Dedicated kickboxing coaching, priced separately from gym plans.",
   },
   {
     slug: "pool",
     shortName: "Heated Pool",
     name: "Heated Pool",
     tag: "Aquatics",
-    tagline: "Dive Into Serenity",
+    tagline: "Indoor Heated Pool",
     description:
-      "A year-round indoor heated pool for lap swimming, aquatic recovery, and leisurely unwinding in total comfort.",
+      "An indoor heated pool available in morning and evening sessions.",
     longDescription:
-      "Plunge into crystal-clear, climate-controlled water any day of the year. Our indoor heated pool is perfect for morning laps, gentle aquatic recovery, and family-friendly afternoons alike. Dedicated lanes keep lap swimmers moving freely while the shallow leisure zone welcomes beginners — all finished with premium locker rooms and fresh towel service.",
+      "Our heated pool is open in dedicated morning and evening sessions. One session covers the heated pool, sauna, and steam, with morning and evening slots available daily.",
     icon: FaSwimmer,
     image: "/images/web/pool-lanes.jpg",
     gallery: [
@@ -323,44 +342,38 @@ export const FACILITIES: Facility[] = [
       "/images/gallery/bw.jpg",
     ],
     highlights: [
-      "Climate-controlled heated water",
-      "Dedicated lap lanes & leisure zone",
-      "Locker room & fresh towel service",
+      "Indoor heated pool",
+      "Morning & evening sessions",
+      "Sauna, steam & pool session at NRs. 1,000",
     ],
     features: [
       {
-        icon: FaSwimmer,
-        title: "Lap Lanes",
-        description:
-          "Dedicated lanes for lengths, drills, and timed swim sessions.",
-      },
-      {
         icon: FaWater,
-        title: "Aquatic Recovery",
+        title: "Heated Pool",
         description:
-          "Warm-water mobility, aqua-aerobics, and post-workout cooldowns.",
+          "An indoor heated pool for a comfortable swim.",
       },
       {
-        icon: FaUsers,
-        title: "Swim Coaching",
+        icon: FaClock,
+        title: "Morning & Evening Sessions",
         description:
-          "Stroke refinement and technique sessions for swimmers of all ages.",
+          "Open 7:00 – 10:00 AM and 4:00 – 8:00 PM daily.",
       },
       {
-        icon: FaUmbrellaBeach,
-        title: "Poolside Lounge",
+        icon: FaSwimmer,
+        title: "Session Access",
         description:
-          "Comfortable deck seating and warm-water relaxation areas.",
+          "One session includes the heated pool, sauna, and steam.",
       },
     ],
     stats: [
-      { value: "24/7", label: "Climate Control" },
-      { value: "6", label: "Dedicated Lanes" },
-      { value: "28°C", label: "Water Temp" },
+      { value: "Indoor", label: "Heated Pool" },
+      { value: "NRs. 1,000", label: "Per Session" },
+      { value: "2", label: "Daily Sessions" },
     ],
     hours: "7:00 AM – 10:00 AM · 4:00 PM – 8:00 PM · Daily",
     pricing: "NRs. 1,000 per session",
-    pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
+    pricingNote: "Sauna, Steam & Heated Pool: one session covers all three.",
     slots: ["Morning: 7:00 AM – 10:00 AM", "Evening: 4:00 PM – 8:00 PM"],
   },
   {
@@ -370,39 +383,38 @@ export const FACILITIES: Facility[] = [
     tag: "Recovery & Rituals",
     tagline: "Restore Body & Mind",
     description:
-      "Step into Himalayan sauna, steam, and treatment suites designed for deep restoration and everyday relaxation rituals.",
+      "Step into our sauna, steam room, and treatment suites designed for deep restoration and everyday relaxation rituals.",
     longDescription:
-      "Close your eyes and let the warmth do its work. Our luxury spa blends Himalayan salt saunas, aromatic steam rooms, and serene treatment suites into a sanctuary of stillness. Signature massages and body rituals draw on ancient Himalayan botanicals, while the recovery lounge invites you to linger long after your treatment ends. Every detail — from lighting to linen — is designed to melt tension away.",
+      "Close your eyes and let the warmth do its work. Our luxury spa brings together a sauna, aromatic steam room, and serene treatment suites into a sanctuary of stillness. Signature massages and body rituals help you unwind, while the recovery lounge invites you to linger long after your treatment ends. Every detail, from lighting to linen, is designed to melt tension away.",
     icon: MdSpa,
     image: "/images/web/spa-ritual.jpg",
     gallery: [
       "/images/web/spa-ritual.jpg",
       "/images/web/sauna-steam.jpg",
-      "/images/gallery/meditation.jpg",
     ],
     highlights: [
-      "Himalayan salt sauna & steam room",
+      "Sauna & steam room",
       "Signature massage & body rituals",
       "Serene lounge & recovery corner",
     ],
     features: [
       {
         icon: GiHotSurface,
-        title: "Himalayan Sauna",
+        title: "Sauna",
         description:
-          "Salt-lined warmth that eases muscles and clears the mind.",
+          "Warm sauna sessions that ease muscles and clear the mind.",
       },
       {
         icon: FaSpa,
         title: "Steam Rituals",
         description:
-          "Aromatic steam and hydrotherapy for deep cellular renewal.",
+          "Aromatic steam and hydrotherapy for deep relaxation.",
       },
       {
         icon: FaHandHoldingHeart,
         title: "Signature Massages",
         description:
-          "Deep tissue, aromatherapy, and Himalayan botanical body rituals.",
+          "Deep tissue, aromatherapy, and body rituals.",
       },
       {
         icon: GiLotus,
@@ -418,7 +430,7 @@ export const FACILITIES: Facility[] = [
     ],
     hours: "10:00 AM – 7:00 PM · Daily",
     pricing: "NRs. 1,000 per session",
-    pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
+    pricingNote: "Sauna, Steam & Heated Pool: one session covers all three.",
   },
   {
     slug: "beauty-salon",
@@ -429,7 +441,7 @@ export const FACILITIES: Facility[] = [
     description:
       "Certified beauticians delivering expert care in a well-maintained space with a true luxury feel.",
     longDescription:
-      "Our beauty parlour pairs certified beauticians with a well-maintained space that feels quietly luxurious. Every session is delivered with precision, care, and a personal touch — so you settle in, unwind, and leave refreshed, polished, and completely at ease.",
+      "Our beauty parlour pairs certified beauticians with a well-maintained space that feels quietly luxurious. Every session is delivered with precision, care, and a personal touch, so you settle in, unwind, and leave refreshed, polished, and completely at ease.",
     icon: GiScissors,
     image: "/images/web/salon-chair.jpg",
     gallery: [
@@ -478,13 +490,12 @@ export const FACILITIES: Facility[] = [
     description:
       "A bright, casual cafeteria serving fresh juices, snacks, and wholesome plates throughout the day.",
     longDescription:
-      "Tucked at the heart of the sanctuary, our cafeteria is the everyday fuel stop between your training and your rituals. Everything on the counter is made fresh — juices, snacks, wraps, and wholesome plates that keep you energized without weighing you down. Grab a quick bite after a workout or settle in with friends over coffee and light plates. Simple, honest food prepared daily.",
+      "Tucked at the heart of the sanctuary, our cafeteria is the everyday fuel stop between your training and your rituals. Everything on the counter is made fresh: juices, snacks, wraps, and wholesome plates that keep you energized without weighing you down. Grab a quick bite after a workout or settle in with friends over coffee and light plates. Simple, honest food prepared daily.",
     icon: GiFruitBowl,
     image: "/images/gallery/healthy-food.jpg",
     gallery: [
       "/images/gallery/healthy-food.jpg",
       "/images/web/restaurant-plate.jpg",
-      "/images/gallery/outdoor-activity.jpg",
     ],
     highlights: [
       "Fresh juices & drinks",
@@ -514,7 +525,7 @@ export const FACILITIES: Facility[] = [
         icon: FaClock,
         title: "All-Day Service",
         description:
-          "Open from early morning to evening — drop in whenever you refuel.",
+          "Open from early morning to evening so you can drop in whenever you refuel.",
       },
     ],
     stats: [
@@ -531,33 +542,32 @@ export const FACILITIES: Facility[] = [
     tag: "Heat Therapy",
     tagline: "Sweat, Reset, Renew",
     description:
-      "Dedicated Himalayan salt sauna and aromatic steam sessions in structured morning and evening windows for deep heat therapy.",
+      "Dedicated sauna and steam sessions in structured morning and evening windows for deep heat therapy.",
     longDescription:
-      "Our Himalayan sauna and steam zone is where heat therapy works its quiet magic. Salt-lined sauna warmth eases deep muscle tension while the aromatic steam room opens airways and renews the skin. Sessions run in dedicated morning and evening windows so every guest enjoys the quiet heat undisturbed — the perfect companion to a workout or a spa ritual. One session covers sauna, steam, and the heated pool.",
+      "Our sauna and steam zone is where heat therapy works its quiet magic. Sauna warmth eases deep muscle tension while the aromatic steam room opens airways and renews the skin. Sessions run in dedicated morning and evening windows so every guest enjoys the quiet heat undisturbed, the perfect companion to a workout or a spa ritual. One session covers sauna, steam, and the heated pool.",
     icon: GiHotSurface,
     image: "/images/web/sauna-steam.jpg",
     gallery: [
       "/images/web/sauna-steam.jpg",
       "/images/web/spa-ritual.jpg",
-      "/images/gallery/meditation.jpg",
     ],
     highlights: [
-      "Himalayan salt-lined sauna",
-      "Aromatic herbal steam room",
+      "Sauna",
+      "Aromatic steam room",
       "Structured morning & evening sessions",
     ],
     features: [
       {
         icon: GiHotSurface,
-        title: "Salt Sauna",
+        title: "Sauna",
         description:
-          "Dry Himalayan salt heat that relaxes muscles and clears the mind.",
+          "Dry sauna heat that relaxes muscles and clears the mind.",
       },
       {
         icon: FaSpa,
         title: "Steam Room",
         description:
-          "Aromatic steam and hydrotherapy for deep cellular renewal.",
+          "Aromatic steam and hydrotherapy for deep relaxation and renewal.",
       },
       {
         icon: FaClock,
@@ -579,7 +589,7 @@ export const FACILITIES: Facility[] = [
     ],
     hours: "7:00 AM – 10:00 AM · 4:00 PM – 8:00 PM · Daily",
     pricing: "NRs. 1,000 per session",
-    pricingNote: "Sauna, Steam & Heated Pool — one session covers all three.",
+    pricingNote: "Sauna, Steam & Heated Pool: one session covers all three.",
     slots: ["Morning: 7:00 AM – 10:00 AM", "Evening: 4:00 PM – 8:00 PM"],
   },
 ];

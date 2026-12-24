@@ -18,7 +18,7 @@ export function PricingSection() {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const activePlan = COMBINED_PACKAGES.find((plan) => plan.id === selectedPlan);
 
-  // Same as ServicesSection: close the dialog before scrolling —
+  // Same as ServicesSection: close the dialog before scrolling -
   // the page is scroll-locked while the modal is mounted.
   const goContact = (e: MouseEvent) => {
     e.preventDefault();
@@ -82,7 +82,7 @@ export function PricingSection() {
                 One membership · Everything included
               </span>
               <span className="mt-3 block text-xl font-extrabold leading-snug tracking-tight text-white">
-                Train hard, soak deep, dine well — on repeat.
+                Train hard, soak deep, dine well, on repeat.
               </span>
               <span className="mt-2 block text-sm leading-relaxed text-slate-300">
                 Every package below bundles gym, sauna, steam, cardio, locker,
@@ -233,7 +233,7 @@ export function PricingSection() {
         {activePlan ? (
           <div className="space-y-6">
             <p className="text-sm text-slate-300 sm:text-base">
-              Gym, Sauna, Steam, Cardio, Locker, and Spa access twice a month —
+              Gym, Sauna, Steam, Cardio, Locker, and Spa access twice a month:
               one simple price.
             </p>
             <div className="rounded-2xl border border-[#fdd693]/15 bg-[#041f1f]/90 p-5">

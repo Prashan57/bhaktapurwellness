@@ -26,7 +26,7 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex items-center gap-3 rounded-xl"
-              aria-label="Bhaktapur Wellness — Home"
+              aria-label="Bhaktapur Wellness - Home"
             >
               <span className="relative block h-11 w-11 overflow-hidden rounded-full border border-[#fdd693]/50 shadow-lg">
                 <Image

@@ -1,5 +1,5 @@
 /**
- * Anchor-scroll helpers — one consistent way to land on a section.
+ * Anchor-scroll helpers - one consistent way to land on a section.
  * Uses scrollIntoView so each section's scroll-margin (navbar offset)
  * is honoured. Respects prefers-reduced-motion.
  */

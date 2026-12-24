@@ -14,7 +14,7 @@ type FieldProps = {
   children: ReactNode;
 };
 
-/** Label + control + hint/error — one form-field pattern everywhere. */
+/** Label + control + hint/error - one form-field pattern everywhere. */
 export function Field({ id, label, required, hint, error, children }: FieldProps) {
   return (
     <div>

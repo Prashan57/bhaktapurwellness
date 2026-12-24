@@ -4,7 +4,7 @@ import { BRAND, PAGES } from "@/lib/seo";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: `${BRAND} — Gym, Spa, Pool & Restaurant in Bhaktapur`,
+    name: `${BRAND}: Gym, Spa, Pool & Restaurant in Bhaktapur`,
     short_name: BRAND,
     description: PAGES.home.description,
     start_url: "/",

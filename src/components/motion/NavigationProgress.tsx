@@ -37,7 +37,7 @@ function NavigationProgressInner() {
       const href = anchor.getAttribute('href') ?? '';
       if (!href.startsWith('/') || href.startsWith('//')) return;
       // Tab scrolls (same-page anchors like /#contact while on /) never
-      // leave the page — the scroll itself is the feedback, so starting
+      // leave the page - the scroll itself is the feedback, so starting
       // the bar here only lets it get stuck: hash hops change neither
       // the pathname nor fire hashchange under client-side routing.
       const dest = new URL(href, window.location.origin);
@@ -72,7 +72,7 @@ function NavigationProgressInner() {
     };
   }, [pathname, phase]);
 
-  // Same-path hash hops never change pathname — don't leave the bar stuck.
+  // Same-path hash hops never change pathname - don't leave the bar stuck.
   useEffect(() => {
     const onHash = () => {
       setPhase((current) => {

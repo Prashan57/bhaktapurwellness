@@ -13,7 +13,7 @@ import { FiCheck, FiCalendar } from "react-icons/fi";
 import { GiLotus } from "react-icons/gi";
 
 /**
- * Careers page — job openings & vacancies straight from `src/data/careers.ts`.
+ * Careers page - job openings & vacancies straight from `src/data/careers.ts`.
  * An empty (or null) array renders the shared empty state instead.
  */
 export function CareersPage() {
@@ -70,7 +70,7 @@ export function CareersPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
               Join a friendly, professional team bringing fitness, care, and
-              dining together under one roof. Browse our open positions below —
+              dining together under one roof. Browse our open positions below,
               or send us your details and we&apos;ll keep you in mind.
             </p>
           </InView>
@@ -97,7 +97,7 @@ export function CareersPage() {
             </h2>
             <p className="mt-4 text-base text-slate-300 sm:text-lg">
               {openings.length > 0
-                ? `${openings.length} ${openings.length === 1 ? "role" : "roles"} hiring right now — tap any role to apply.`
+                ? `${openings.length} ${openings.length === 1 ? "role" : "roles"} hiring right now. Tap any role to apply.`
                 : "New roles are posted here as they open."}
             </p>
           </InView>
@@ -155,7 +155,7 @@ export function CareersPage() {
                 </p>
                 <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                   <a
-                    href={`mailto:${CONTACT.email}?subject=Job Application — Bhaktapur Wellness`}
+                    href={`mailto:${CONTACT.email}?subject=Job Application - Bhaktapur Wellness`}
                     className="group inline-flex items-center gap-2 rounded-full bg-[#0a4243] px-8 py-3.5 text-sm font-bold uppercase tracking-[0.15em] text-[#fdd693] shadow-lg shadow-black/20 transition-colors hover:bg-[#062324]"
                   >
                     Email Your Application
@@ -180,7 +180,7 @@ export function CareersPage() {
   );
 }
 
-/** One job opening card — role, badge, description, requirements, apply. */
+/** One job opening card - role, badge, description, requirements, apply. */
 function JobCard({ opening }: { opening: JobOpening }) {
   const applyHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(
     `Application: ${opening.title}`,

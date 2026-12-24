@@ -7,7 +7,7 @@ const PRODUCTION_URL = "https://thebhaktapurwellness.com";
 
 /**
  * Production origin. `NEXT_PUBLIC_SITE_URL` can override it for a future
- * domain, but only with a real HTTPS origin — localhost/local builds fall
+ * domain, but only with a real HTTPS origin - localhost/local builds fall
  * back to production so canonical, OpenGraph and sitemap URLs never leak
  * `http://localhost:3000`.
  */
@@ -29,10 +29,15 @@ function resolveSiteUrl(): string {
 export const SITE_URL = resolveSiteUrl();
 export const BRAND = BUSINESS.name;
 
-// Public Search Console verification token. Can be overridden by env var if
+// Public Search Console verification token. Built in as a fallback so the meta
+// tag ships even when the env var is not configured; env can override it if
 // the property verification token is ever rotated.
+const DEFAULT_GOOGLE_SITE_VERIFICATION =
+  "7b-LPaue3qHRk8GEejqrwPTczv2G_ceJFbaoq3vMj2Y";
+
 export const GOOGLE_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  DEFAULT_GOOGLE_SITE_VERIFICATION;
 export const DEFAULT_OG_IMAGE = "/images/gallery/hero.jpg";
 export const LOGO_IMAGE = "/icons/icon-512.png";
 
@@ -53,7 +58,7 @@ type Page = {
 };
 
 /**
- * Every route in one place — drives page metadata, canonical URLs,
+ * Every route in one place - drives page metadata, canonical URLs,
  * OpenGraph/Twitter tags, JSON-LD breadcrumbs and the sitemap.
  * Titles are written without the brand suffix; the root layout template
  * appends `| Bhaktapur Wellness` (the home title is absolute).
@@ -63,13 +68,13 @@ export const PAGES: Record<string, Page> = {
     path: "/",
     title: "Gym, Spa, Pool & Restaurant in Bhaktapur | Bhaktapur Wellness",
     description:
-      "Gym, boxing, heated pool, spa, sauna, salon and restaurant under one roof in Kaushaltar (Kausaltar), Bhaktapur. Open daily.",
+      "Gym, Zumba, boxing, heated pool, spa, sauna, salon and restaurant under one roof in Kaushaltar (Kausaltar), Bhaktapur. Open daily.",
   },
   facilities: {
     path: "/facilities",
     title: "Gym, Spa & Pool Facilities in Bhaktapur",
     description:
-      "Explore our gym, boxing ring, heated pool, spa, sauna, salon, cafeteria and restaurant in Kaushaltar, Madhyapur Thimi, Bhaktapur.",
+      "Explore our gym, Zumba, boxing ring, heated pool, spa, sauna, salon, cafeteria and restaurant in Kaushaltar, Madhyapur Thimi, Bhaktapur.",
   },
   gallery: {
     path: "/gallery",
@@ -87,7 +92,7 @@ export const PAGES: Record<string, Page> = {
     path: "/careers",
     title: "Careers & Jobs in Bhaktapur",
     description:
-      "Careers at Bhaktapur Wellness in Kaushaltar, Madhyapur Thimi — send your details to join our gym, spa, restaurant and salon team.",
+      "Careers at Bhaktapur Wellness in Kaushaltar, Madhyapur Thimi: send your details to join our gym, spa, restaurant and salon team.",
   },
   restaurant: {
     path: "/facilities/restaurant",
@@ -98,9 +103,9 @@ export const PAGES: Record<string, Page> = {
   },
   gym: {
     path: "/facilities/gym",
-    title: "Gym in Bhaktapur with Personal Training",
+    title: "Gym, Zumba & Personal Training in Bhaktapur",
     description:
-      "Strength and cardio gym with licensed trainers and personal training in Kaushaltar, Bhaktapur. See membership prices. Open 5 AM to 9 PM.",
+      "Gym with licensed trainers, personal training, Zumba and professional diet plan support in Kaushaltar, Bhaktapur. Open 5 AM to 9 PM.",
     image: "/images/web/gym-floor.jpg",
   },
   boxing: {
@@ -112,16 +117,16 @@ export const PAGES: Record<string, Page> = {
   },
   pool: {
     path: "/facilities/pool",
-    title: "Heated Swimming Pool in Bhaktapur",
+    title: "Heated Pool in Bhaktapur",
     description:
-      "Year-round heated pool in Kaushaltar, Bhaktapur. NRs. 1,000 per session with sauna and steam, 7–10 AM and 4–8 PM.",
+      "Indoor heated pool in Kaushaltar, Bhaktapur. NRs. 1,000 per session with sauna and steam, 7–10 AM and 4–8 PM.",
     image: "/images/web/pool-lanes.jpg",
   },
   spa: {
     path: "/facilities/spa",
     title: "Spa & Massage in Bhaktapur",
     description:
-      "Massage rituals, Himalayan salt sauna and steam in Kaushaltar, Madhyapur Thimi. Open daily 10 AM to 7 PM.",
+      "Massage rituals, sauna and steam in Kaushaltar, Madhyapur Thimi. Open daily 10 AM to 7 PM.",
     image: "/images/web/spa-ritual.jpg",
   },
   "beauty-salon": {
@@ -142,7 +147,7 @@ export const PAGES: Record<string, Page> = {
     path: "/facilities/sauna-steam",
     title: "Sauna & Steam Bath in Bhaktapur",
     description:
-      "Himalayan salt sauna and herbal steam in Kaushaltar, Bhaktapur. NRs. 1,000 per session, 7–10 AM and 4–8 PM.",
+      "Sauna and steam in Kaushaltar, Bhaktapur. NRs. 1,000 per session, 7–10 AM and 4–8 PM.",
     image: "/images/web/sauna-steam.jpg",
   },
 };
@@ -262,7 +267,7 @@ export const websiteJsonLd = {
   url: SITE_URL,
   name: BRAND,
   description:
-    "Bhaktapur Wellness — gym, spa, pool, restaurant, salon and more in Kaushaltar, Madhyapur Thimi.",
+    "Bhaktapur Wellness: gym, spa, pool, restaurant, salon and more in Kaushaltar, Madhyapur Thimi.",
   inLanguage: "en",
   publisher: { "@id": `${SITE_URL}/#business` },
 };

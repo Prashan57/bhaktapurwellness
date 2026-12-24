@@ -44,8 +44,8 @@ export function FacilitiesOverview() {
               Every Space, <GradientText>Crafted to Restore.</GradientText>
             </h1>
             <p className="mt-6 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
-              From the high-performance gym floor to the quiet warmth of the Himalayan sauna,
-              each of our {FACILITIES.length} facilities is its own ritual — explore them below.
+              From the high-performance gym floor to the warmth of the sauna,
+              each of our {FACILITIES.length} facilities is its own ritual. Explore them below.
             </p>
           </InView>
         </div>

@@ -15,7 +15,7 @@ export const FORM_COPY = {
   optional: "Optional",
   successTitle: "Message sent",
   successBody:
-    "Thank you — your enquiry has been sent to the Bhaktapur Wellness team.",
+    "Thank you. Your enquiry has been sent to the Bhaktapur Wellness team.",
   sendAnother: "Send another request",
   errors: {
     name: "Please enter your full name.",
@@ -32,11 +32,11 @@ export const EMPTY_STATE_COPY = {
   galleryNone: "No photos in this collection yet.",
   galleryNoneHint: "Try another category.",
   galleryPageNone: "No photos to show yet.",
-  galleryPageNoneHint: "New photos are on the way — check back soon.",
+  galleryPageNoneHint: "New photos are on the way. Check back soon.",
   facilitiesNone: "No facilities found.",
   careersNone: "No open positions right now.",
   careersNoneHint:
-    "There are no vacancies at the moment. Check back soon — or send us your details and we'll keep you in mind for future roles.",
+    "There are no vacancies at the moment. Check back soon, or send us your details and we'll keep you in mind for future roles.",
   offersNone: "No active offers right now.",
   offersNoneHint:
     "There are no special offers running at the moment. Check back soon, or contact us to ask about current package deals.",

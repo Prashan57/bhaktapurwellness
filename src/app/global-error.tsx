@@ -7,7 +7,7 @@ type GlobalErrorProps = {
 
 /**
  * Last-resort failure state. Owns its <html>/<body> and uses inline
- * styles only — deliberately zero dependencies, so it renders even
+ * styles only - deliberately zero dependencies, so it renders even
  * when the layout or stylesheet pipeline is the thing that broke.
  */
 export default function GlobalError({ reset }: GlobalErrorProps) {
@@ -47,7 +47,7 @@ export default function GlobalError({ reset }: GlobalErrorProps) {
             This page hit a snag.
           </h1>
           <p style={{ color: '#cbd5e1', lineHeight: 1.6 }}>
-            Reload the page — if it keeps happening, come back in a moment.
+            Reload the page. If it keeps happening, come back in a moment.
           </p>
           <button
             type="button"

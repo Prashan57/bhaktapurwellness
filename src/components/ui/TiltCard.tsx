@@ -16,7 +16,7 @@ type TiltCardProps = {
 };
 
 /**
- * Subtle pointer tilt — GSAP quickTo (rAF-batched, interruptible),
+ * Subtle pointer tilt - GSAP quickTo (rAF-batched, interruptible),
  * transform only, disabled on touch / coarse pointers and reduced-motion.
  */
 export function TiltCard({ children, className = "", disabled = false }: TiltCardProps) {

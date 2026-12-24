@@ -8,55 +8,55 @@ import { FaArrowRight, FaPause, FaPlay } from "react-icons/fa";
 
 const HERO_IMAGES = [
   {
-    id: "retreat",
-    title: "Wellness Sanctuary",
-    src: "/images/gallery/wellness-retreat.jpg",
-    heading: "Find Your",
-    accent: "Sanctuary",
+    id: "gym",
+    title: "High-Performance Gym",
+    src: "/images/web/gym-floor.jpg",
+    heading: "Train With",
+    accent: "Purpose",
     description:
-      "A calm Nordic-inspired retreat where glass, light, and stillness quiet the noise of everyday life.",
+      "A fully equipped gym with licensed trainers, personal training, Zumba sessions, and professional diet plan support.",
   },
   {
-    id: "meditation",
-    title: "Meditation & Sauna",
-    src: "/images/gallery/meditation.jpg",
-    heading: "Stillness &",
-    accent: "Steam",
+    id: "boxing",
+    title: "Pro Boxing",
+    src: "/images/web/boxing-ring.jpg",
+    heading: "Unleash Your",
+    accent: "Fighter",
     description:
-      "Guided meditation and Himalayan salt saunas restore calm to body and mind, one breath at a time.",
+      "A regulation sparring ring, heavy bags, and coached sessions for every level.",
   },
   {
-    id: "hero",
-    title: "Aquatic & Pool",
-    src: "/images/gallery/hero.jpg",
-    heading: "Dive Into",
-    accent: "Serenity",
+    id: "pool",
+    title: "Heated Pool",
+    src: "/images/web/pool-lanes.jpg",
+    heading: "Swim In",
+    accent: "Comfort",
     description:
-      "A heated indoor pool and hydrotherapy zone where warm water and quiet light wash the day away.",
-  },
-  {
-    id: "outdoor",
-    title: "Outdoor Vitality",
-    src: "/images/gallery/outdoor-activity.jpg",
-    heading: "Move With",
-    accent: "Nature",
-    description:
-      "Open-air yoga, strength training, and sunrise movement in rhythm with the valley.",
+      "An indoor heated pool available in dedicated morning and evening sessions.",
   },
   {
     id: "spa",
-    title: "Himalayan Spa Suite",
-    src: "/images/gallery/spa-treatment.jpg",
+    title: "Spa & Sauna",
+    src: "/images/web/spa-ritual.jpg",
     heading: "Restore &",
     accent: "Renew",
     description:
-      "Signature Himalayan rituals, deep-tissue therapy, and herbal treatments that leave you renewed.",
+      "Sauna, steam, and signature treatment suites designed for deep restoration.",
+  },
+  {
+    id: "dining",
+    title: "Restaurant & Views",
+    src: "/images/web/restaurant-plate.jpg",
+    heading: "Dine With",
+    accent: "A View",
+    description:
+      "An open kitchen and 360° views, with a cafeteria on-site for everyday fuel.",
   },
 ];
 
 const SLIDE_DURATION = 6500;
 
-// Commented out — hero trust stats, re-enable to show again.
+// Commented out - hero trust stats, re-enable to show again.
 // const TRUST_POINTS = [
 //   { value: 8, label: "Signature facilities" },
 //   { value: "7 Days", label: "Open daily · hours vary by facility" },
@@ -82,7 +82,7 @@ export function HeroSection() {
 
   useEffect(() => {
     if (isPaused || reducedMotion) return;
-    // Pause the carousel when the tab is hidden — saves CPU/battery.
+    // Pause the carousel when the tab is hidden - saves CPU/battery.
     const start = () => {
       if (timerRef.current) clearInterval(timerRef.current);
       if (document.hidden) return;
@@ -158,7 +158,7 @@ export function HeroSection() {
       onFocus={() => setIsPaused(true)}
       onBlur={() => setIsPaused(false)}
     >
-      {/* Backdrop carousel — opacity crossfade only (GPU-cheap).
+      {/* Backdrop carousel - opacity crossfade only (GPU-cheap).
           Inactive slides are visibility-hidden so the browser skips
           painting them entirely. */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -261,7 +261,7 @@ export function HeroSection() {
           </Link>
         </div>
 
-        {/* Commented out — hero trust stats, re-enable to show again.
+        {/* Commented out - hero trust stats, re-enable to show again.
         <dl
           data-hero-stagger
           className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-white/15 pt-6"

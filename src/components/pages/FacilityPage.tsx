@@ -149,7 +149,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
               Crafted for the <GradientText>{facility.shortName}</GradientText> Experience
             </h2>
             <p className="mt-4 text-base text-slate-300 sm:text-lg">
-              Arrive, and let the experience begin — every detail is already considered.
+              Arrive, and let the experience begin: every detail is already considered.
             </p>
           </InView>
 
@@ -177,7 +177,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
         </div>
       </section>
 
-      {/* Plans & Pricing — rendered only when this facility has its own plans */}
+      {/* Plans & Pricing - rendered only when this facility has its own plans */}
       {facility.plans && (
         <section aria-labelledby="plans-heading" className="relative overflow-hidden py-20 md:py-24">
           <div className="container relative z-10">
@@ -233,7 +233,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
                 <figure className={`group relative overflow-hidden rounded-3xl border border-[#fdd693]/10 ${i === 0 ? "h-72 md:h-80" : "h-72"}`}>
                   <Image
                     src={image}
-                    alt={IMAGE_ALT[image] ?? `${facility.name} — view ${i + 1}`}
+                    alt={IMAGE_ALT[image] ?? `${facility.name}: view ${i + 1}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     loading="lazy"
@@ -284,7 +284,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
         </div>
       </section>
 
-      {/* Contact — every "Book / Reserve / Choose plan" tab on this
+      {/* Contact - every "Book / Reserve / Choose plan" tab on this
           page targets #contact, so the form must exist here too. */}
       <LazyContactSection />
 
@@ -365,7 +365,7 @@ function PlanGroupBlock({
       )}
       <ul
         className="grid grid-cols-1 items-stretch gap-5 pt-4 sm:grid-cols-2 lg:grid-cols-4"
-        aria-label={`${facility.name} — ${group.title}`}
+        aria-label={`${facility.name}: ${group.title}`}
       >
         {group.plans.map((plan, i) => (
           <PlanCard key={plan.id} plan={plan} facility={facility} index={i} />
@@ -430,7 +430,7 @@ function PlanCard({
             )}
             <Link
               href="#contact"
-              aria-label={`Choose ${facility.shortName} — ${plan.duration} for ${plan.price}`}
+              aria-label={`Choose ${facility.shortName}: ${plan.duration} for ${plan.price}`}
               className={`mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 active:scale-[0.97] ${
                 plan.featured
                   ? "bg-gradient-to-r from-[#fdd693] to-[#f3be6a] text-[#0a4243] shadow-lg shadow-[#fdd693]/25 hover:shadow-[#fdd693]/40"

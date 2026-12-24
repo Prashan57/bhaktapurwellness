@@ -1,5 +1,5 @@
 // Single source of truth for job openings shown on the Careers page.
-// Leave the array empty when there are no vacancies — the page renders
+// Leave the array empty when there are no vacancies - the page renders
 // a friendly empty state automatically.
 
 export type JobOpening = {

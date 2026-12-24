@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Skeleton block for loading states — same card language, no layout shift. */
+/** Skeleton block for loading states - same card language, no layout shift. */
 export function Skeleton({ className = "" }: { className?: string }) {
   return (
     <div
