@@ -299,7 +299,7 @@ export function ContactSection() {
                         aria-hidden="true"
                         className="h-2 w-2 rounded-full bg-[#fdd693]"
                       />
-                      Open {CONTACT.hours}
+                      {CONTACT.hours}
                     </p>
                     <button
                       type="submit"

@@ -7,6 +7,7 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { LazyContactSection } from "@/components/sections/lazy";
 import { COMMON_COPY } from "@/constants/copy";
 import { FACILITIES, type Facility, type PlanGroup } from "@/data/facilities";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import type { DurationPlan } from "@/data/membership";
 import { PricingNotice } from "@/components/ui/PricingNotice";
 import { FaArrowRight, FaChevronRight } from "react-icons/fa";
@@ -22,7 +23,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
       {/* Hero */}
       <section aria-labelledby="facility-title" className="relative flex min-h-[82svh] items-end overflow-hidden">
         <div className="absolute inset-0" aria-hidden="true">
-          <Image src={facility.image} alt="" fill priority sizes="100vw" className="object-cover" />
+          <Image src={facility.image} alt={IMAGE_ALT[facility.image] ?? facility.name} fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
           <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
         </div>
@@ -92,7 +93,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
           <InView delay={120} className="lg:sticky lg:top-28">
             <aside aria-label={`${facility.name} at a glance`} className="rounded-[2rem] border border-[#fdd693]/20 bg-[#062324]/90 p-7 shadow-[inset_0_1px_0_0_rgba(253,214,147,0.12),0_30px_70px_-20px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:p-8">
               <div className="relative mb-7 h-52 overflow-hidden rounded-2xl border border-[#fdd693]/15">
-                <Image src={facility.image} alt={`${facility.name} interior`} fill sizes="(max-width: 1024px) 100vw, 480px" loading="lazy" className="object-cover" />
+                <Image src={facility.image} alt={IMAGE_ALT[facility.image] ?? facility.name} fill sizes="(max-width: 1024px) 100vw, 480px" loading="lazy" className="object-cover" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                 <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full border border-[#fdd693]/30 bg-black/40 px-4 py-1.5 text-[0.65rem] font-bold uppercase tracking-[0.2em] text-[#fdd693] backdrop-blur-md">
                   {facility.tag}
@@ -232,7 +233,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
                 <figure className={`group relative overflow-hidden rounded-3xl border border-[#fdd693]/10 ${i === 0 ? "h-72 md:h-80" : "h-72"}`}>
                   <Image
                     src={image}
-                    alt={`${facility.name} — view ${i + 1}`}
+                    alt={IMAGE_ALT[image] ?? `${facility.name} — view ${i + 1}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     loading="lazy"
@@ -310,7 +311,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
                       className="card card-hover group flex h-full flex-col"
                     >
                       <span className="relative block h-44 overflow-hidden">
-                        <Image src={other.image} alt="" fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" loading="lazy" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                        <Image src={other.image} alt={IMAGE_ALT[other.image] ?? other.name} fill sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw" loading="lazy" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
                         <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#062324] via-[#062324]/20 to-transparent" />
                       </span>
                       <span className="block p-6 sm:p-7">

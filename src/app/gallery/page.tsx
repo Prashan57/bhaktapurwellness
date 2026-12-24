@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { GalleryPage } from "@/components/pages/GalleryPage";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, simpleBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description:
-    "Photo gallery of Bhaktapur Wellness — the gym, pool, spa, restaurant, parlour, and everyday moments across the sanctuary.",
-};
+export const metadata: Metadata = pageMetadata("gallery");
 
 export default function GalleryRoute() {
-  return <GalleryPage />;
+  return (
+    <>
+      <JsonLd data={simpleBreadcrumbJsonLd("Gallery", "/gallery")} />
+      <GalleryPage />
+    </>
+  );
 }

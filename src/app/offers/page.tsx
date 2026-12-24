@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { OffersPage } from "@/components/pages/OffersPage";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, simpleBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Offers",
-  description:
-    "Current special offers at Bhaktapur Wellness — package discounts, bundles, and member deals across gym, spa, pool, restaurant, and more.",
-};
+export const metadata: Metadata = pageMetadata("offers");
 
 export default function OffersRoute() {
-  return <OffersPage />;
+  return (
+    <>
+      <JsonLd data={simpleBreadcrumbJsonLd("Offers", "/offers")} />
+      <OffersPage />
+    </>
+  );
 }

@@ -8,6 +8,7 @@ import { StateBlock } from "@/components/ui/StateBlock";
 import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { CONFIRM_COPY, EMPTY_STATE_COPY } from "@/constants/copy";
 import { GALLERY_IMAGES } from "@/data/gallery";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { HiOutlineZoomIn } from "react-icons/hi";
 import { GiLotus } from "react-icons/gi";
@@ -217,7 +218,7 @@ export function GalleryPage() {
           >
             <Image
               src={active.image}
-              alt={active.title}
+              alt={IMAGE_ALT[active.image] ?? active.title}
               fill
               sizes="100vw"
               className="object-contain"
@@ -256,7 +257,7 @@ function GalleryTile({
     >
       <Image
         src={image}
-        alt={title}
+        alt={IMAGE_ALT[image] ?? title}
         fill
         sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
         loading="lazy"

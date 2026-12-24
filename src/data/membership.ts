@@ -2,7 +2,7 @@
 // Prices are displayed exactly as provided by the business (NRs.).
 
 export const BUSINESS_DESCRIPTION =
-  "Bhaktapur Wellness, located in Kausaltar, Bhaktapur, is a peaceful place to relax, refresh, and take care of yourself. Our goal is to bring all your essential wellness services under one roof, making it easy and convenient for you to look after your health and well-being.";
+  "Bhaktapur Wellness, located in Kaushaltar, Bhaktapur, is a peaceful place to relax, refresh, and take care of yourself. Our goal is to bring all your essential wellness services under one roof, making it easy and convenient for you to look after your health and well-being.";
 
 export type DurationPlan = {
   id: string;
@@ -149,9 +149,8 @@ export const SAUNA_STEAM_POOL = {
   price: "NRs. 1,000",
   unit: "per session",
   slots: [
-    { id: "morning", label: "Morning", time: "7:00 AM – 11:00 AM" },
-    { id: "afternoon", label: "Afternoon", time: "1:00 PM – 4:00 PM" },
-    { id: "evening", label: "Evening", time: "5:00 PM – 9:00 PM" },
+    { id: "morning", label: "Morning", time: "7:00 AM – 10:00 AM" },
+    { id: "evening", label: "Evening", time: "4:00 PM – 8:00 PM" },
   ],
 } as const;
 

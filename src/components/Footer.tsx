@@ -1,4 +1,5 @@
 import { CONTACT } from "@/constants/constants";
+import { SOCIAL_PROFILES } from "@/data/business";
 import { FACILITIES } from "@/data/facilities";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,19 +11,6 @@ import {
   FiMapPin,
   FiPhone,
 } from "react-icons/fi";
-
-const SOCIAL_LINKS = [
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/bhaktapur_wellness?psln=MWN5cDlneTJocmdqaw==",
-    Icon: FiInstagram,
-  },
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/share/16QxWsGD6WG/?mibextid=wwXIfr",
-    Icon: FiFacebook,
-  },
-];
 
 export function Footer() {
   return (
@@ -149,7 +137,7 @@ export function Footer() {
                 />
                 <span>
                   <span className="font-semibold text-[#fdd693]">
-                    Opening Hours:{" "}
+                    Hours:{" "}
                   </span>
                   {CONTACT.hours}
                 </span>
@@ -169,19 +157,22 @@ export function Footer() {
             </p> */}
           </div>
           <ul className="flex items-center gap-2" aria-label="Social media">
-            {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  aria-label={`Bhaktapur Wellness on ${label}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition-colors hover:border-[#fdd693]/40 hover:text-[#fdd693]"
-                >
-                  <Icon aria-hidden="true" className="h-4 w-4" />
-                </a>
-              </li>
-            ))}
+            {SOCIAL_PROFILES.map((social) => {
+              const Icon = social.name === "instagram" ? FiInstagram : FiFacebook;
+              return (
+                <li key={social.name}>
+                  <a
+                    href={social.href}
+                    aria-label={`Bhaktapur Wellness on ${social.label}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-slate-300 transition-colors hover:border-[#fdd693]/40 hover:text-[#fdd693]"
+                  >
+                    <Icon aria-hidden="true" className="h-4 w-4" />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

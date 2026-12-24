@@ -1,5 +1,8 @@
-// Centralized application constants for SEO, navigation, logos, and contact info.
-// Edit values here to change site-wide settings.
+// Centralized application constants for navigation, contact info and socials.
+// Business identity lives in `src/data/business.ts`; SEO config in `src/lib/seo.ts`.
+
+import { BUSINESS, SOCIAL_PROFILES } from "@/data/business";
+import { BRAND, SITE_URL } from "@/lib/seo";
 
 export type NavItem = {
   name: string;
@@ -7,21 +10,20 @@ export type NavItem = {
 };
 
 export const SITE = {
-  title: "Bhaktapur Wellness",
-  shortTitle: "Bhaktapur Wellness",
-  tagline: "Gym, Restaurant, Parlour & Spa",
-  description:
-    "Bhaktapur Wellness — Gym, Restaurant, Parlour & Spa. Your sanctuary combining a high-performance gym, boxing ring, heated swimming pool, luxury spa, and a restaurant with 360° views and an open kitchen.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  title: BRAND,
+  shortTitle: BRAND,
+  tagline: BUSINESS.tagline,
+  description: BUSINESS.description,
+  url: SITE_URL,
   // Default images inside public/
-  logo: "/images/gallery/bw.jpg",
+  logo: "/icons/icon-512.png",
   logoCircle: "/images/gallery/bw.jpg",
   favicon: "/favicon.ico",
 };
 
 export const SEO = {
   defaultTitle: SITE.title,
-  titleTemplate: "%s | Bhaktapur Wellness Complex",
+  titleTemplate: `%s | ${BRAND}`,
   defaultDescription: SITE.description,
   openGraph: {
     image: "/images/gallery/hero.jpg",
@@ -38,36 +40,20 @@ export const NAV_ITEMS: NavItem[] = [
 ];
 
 export const LOGOS = {
-  circle: SITE.logoCircle,
-  wordmark: "/images/gallery/bw.jpg",
+  circle: "/images/gallery/bw.jpg",
+  wordmark: "/icons/icon-512.png",
 };
 
 export const CONTACT = {
-  email: "wellnessbhaktapur@gmail.com",
-  phones: [
-    { label: "01-595203", href: "tel:+9771595203" },
-    { label: "+977-9851411826", href: "tel:+9779851411826" },
-  ],
-  hours: " 5:00 AM – 10:00 PM",
-  address: "Kaushaltar-03, Madhyapur Thimi",
+  email: BUSINESS.email,
+  phones: BUSINESS.phones,
+  hours: BUSINESS.hours,
+  address: BUSINESS.address.display,
 };
 
-export const SOCIALS = [
-  { name: "instagram", href: "https://www.instagram.com/bhaktapur_wellness" },
-  { name: "facebook", href: "https://www.facebook.com/BhaktapurWellness" },
-];
+export const SOCIALS = SOCIAL_PROFILES;
 
 export const THEME = {
   default: "light",
   options: ["light", "dark"],
-};
-
-export default {
-  SITE,
-  SEO,
-  NAV_ITEMS,
-  LOGOS,
-  CONTACT,
-  SOCIALS,
-  THEME,
 };

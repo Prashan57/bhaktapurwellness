@@ -4,11 +4,12 @@ import Image from "next/image";
 import { InView } from "@/components/motion/InView";
 import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { BUSINESS_DESCRIPTION } from "@/data/membership";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { GiLotus } from "react-icons/gi";
 import { FiCheck } from "react-icons/fi";
 
 const ABOUT_POINTS = [
-  "Located in Kausaltar, Bhaktapur",
+  "Located in Kaushaltar, Bhaktapur",
   "Everyday wellness under one roof",
   "Calm space to relax & recharge",
 ] as const;
@@ -46,7 +47,7 @@ export function AboutSection() {
             <figure className="card group relative h-72 overflow-hidden p-0 sm:h-80">
               <Image
                 src="/images/web/meditation-deck.jpg"
-                alt="Guest meditating on the wellness deck at sunrise"
+                alt={IMAGE_ALT["/images/web/meditation-deck.jpg"]}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 loading="lazy"
@@ -58,14 +59,14 @@ export function AboutSection() {
                   Sunrise practice deck
                 </span>
                 <span className="rounded-full bg-[#fdd693] px-4 py-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.2em] text-[#0a4243]">
-                  6 AM – 10 PM
+                  Open Daily
                 </span>
               </figcaption>
             </figure>
             <div className="card mt-5 flex h-auto flex-col justify-center p-7 sm:p-8">
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#fdd693]/40 to-transparent" />
               <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#fdd693]">
-                Kausaltar · Bhaktapur
+                Kaushaltar · Bhaktapur
               </p>
               <p className="mt-3 text-xl font-extrabold leading-snug tracking-tight text-white">
                 Relax, refresh, and take care of yourself.

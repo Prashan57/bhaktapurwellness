@@ -1,6 +1,7 @@
 import { SiteLayout } from "@/components/layouts/SiteLayout";
-import { SEO, SITE } from "@/constants/constants";
+import { JsonLd } from "@/components/JsonLd";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { BRAND, PAGES, SITE_URL, businessJsonLd, websiteJsonLd } from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
@@ -13,12 +14,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: SEO?.defaultTitle ?? SITE.title,
-  description: SEO?.defaultDescription ?? SITE.description,
-  openGraph: {
-    images: [SEO?.openGraph?.image ?? SITE.logo],
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: PAGES.home.title,
+    template: `%s | ${BRAND}`,
   },
+  description: PAGES.home.description,
+  applicationName: BRAND,
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export const viewport: Viewport = {
@@ -55,6 +66,8 @@ export default function RootLayout({
       <body
         className={`${inter.variable} font-sans bg-[#041a1b] text-slate-100 min-h-screen`}
       >
+        <JsonLd data={businessJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <ThemeProvider>
           <SiteLayout>{children}</SiteLayout>
         </ThemeProvider>

@@ -33,11 +33,11 @@ export const NAV_COPY = {
 } as const;
 
 export const SECTION_COPY = {
-  servicesEyebrow: "6 Core Facilities & Experiences",
+  servicesEyebrow: "8 Core Facilities & Experiences",
   servicesTitleA: "Designed for Holistic",
   servicesTitleB: "Rejuvenation.",
   servicesIntro:
-    "High-performance gym, pro sparring ring, heated pool, Himalayan sauna, beauty parlour, and a 360°-view restaurant — one sanctuary.",
+    "High-performance gym, pro boxing ring, heated pool, Himalayan sauna, spa, beauty parlour, cafeteria, and a 360°-view restaurant — one sanctuary.",
   pricingEyebrow: "Membership Packages & Special Offers",
   pricingTitleA: "One Package,",
   pricingTitleB: "Complete Wellness.",

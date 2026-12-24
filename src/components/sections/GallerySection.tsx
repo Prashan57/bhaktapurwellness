@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { InView } from "@/components/motion/InView";
 import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { Modal } from "@/components/ui/Modal";
 import { StateBlock } from "@/components/ui/StateBlock";
 import { CONFIRM_COPY, SECTION_COPY } from "@/constants/copy";
 import { GALLERY_IMAGES, type GalleryCategory } from "@/data/gallery";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { gsap, gsapSetup, isReducedMotion } from "@/lib/gsap";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,12 +61,15 @@ export function GallerySection() {
     setActiveIndex(index);
   };
 
-  const step = (dir: 1 | -1) => {
-    if (visibleItems.length === 0) return;
-    const idx = (activeIndex + dir + visibleItems.length) % visibleItems.length;
-    setActive(visibleItems[idx]);
-    setActiveIndex(idx);
-  };
+  const step = useCallback(
+    (dir: 1 | -1) => {
+      if (visibleItems.length === 0) return;
+      const idx = (activeIndex + dir + visibleItems.length) % visibleItems.length;
+      setActive(visibleItems[idx]);
+      setActiveIndex(idx);
+    },
+    [activeIndex, visibleItems],
+  );
 
   // Keyboard navigation inside the lightbox.
   useEffect(() => {
@@ -76,7 +80,7 @@ export function GallerySection() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [active, activeIndex, visibleItems]);
+  }, [active, step]);
 
   return (
     <section id="gallery" aria-labelledby="gallery-heading" className="section section-base">
@@ -172,7 +176,7 @@ function GalleryCard({ item, index, onOpen }: { item: GalleryItem; index: number
     >
       <Image
         src={item.image}
-        alt={item.title}
+        alt={IMAGE_ALT[item.image] ?? item.title}
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
         loading="lazy"
@@ -209,7 +213,7 @@ function LightboxContent({ item, onPrev, onNext }: { item: GalleryItem; onPrev: 
         key={item.id}
         className="animate-scale-in relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#fdd693]/15 bg-[#041f1f] sm:aspect-[16/10]"
       >
-        <Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 90vw, 900px" className="object-cover" />
+        <Image src={item.image} alt={IMAGE_ALT[item.image] ?? item.title} fill sizes="(max-width: 768px) 90vw, 900px" className="object-cover" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0 p-5">
           <span className="mb-1 block text-[0.65rem] uppercase tracking-[0.25em] text-[#fdd693]">{item.category}</span>

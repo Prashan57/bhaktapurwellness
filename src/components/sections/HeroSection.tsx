@@ -58,8 +58,8 @@ const SLIDE_DURATION = 6500;
 
 // Commented out — hero trust stats, re-enable to show again.
 // const TRUST_POINTS = [
-//   { value: 7, label: "Signature facilities" },
-//   { value: "7 Days", label: "Open all week · 6 AM – 10 PM" },
+//   { value: 8, label: "Signature facilities" },
+//   { value: "7 Days", label: "Open daily · hours vary by facility" },
 //   { value: "1-on-1", label: "Licensed personal training" },
 // ];
 
@@ -215,28 +215,24 @@ export function HeroSection() {
         </p>
 
         <h1
-          key={activeImageIndex}
-          className="max-w-5xl text-5xl font-bold leading-[1.02] tracking-tighter drop-shadow-[0_15px_30px_rgba(0,0,0,0.45)] sm:text-7xl lg:text-8xl"
+          data-hero-stagger
+          className="max-w-5xl text-5xl font-bold leading-[1.04] tracking-tighter drop-shadow-[0_15px_30px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-7xl"
         >
-          <span className="block overflow-hidden">
-            <span className="block animate-[heroRise_0.7s_ease-out_forwards]">
-              {active.heading}
-            </span>
-          </span>
-          <span className="block overflow-hidden pb-2">
-            <span
-              className="block animate-[heroRise_0.7s_ease-out_forwards] text-[#fdd693]"
-              style={{ animationDelay: "120ms" }}
-            >
-              {active.accent}
-            </span>
-          </span>
+          Gym, Spa, Pool &amp; Restaurant in{" "}
+          <span className="block pb-2 text-[#fdd693]">Bhaktapur</span>
         </h1>
 
-        <div aria-live="polite" className="mt-4 max-w-xl">
+        <div aria-live="polite" className="mt-5 max-w-2xl">
+          <p
+            key={`slide-${activeImageIndex}`}
+            className="animate-[heroRise_0.7s_ease-out_forwards] text-2xl font-bold tracking-tight text-white sm:text-3xl"
+          >
+            {active.heading}{" "}
+            <span className="text-[#fdd693]">{active.accent}</span>
+          </p>
           <p
             key={`desc-${activeImageIndex}`}
-            className="animate-[heroRise_0.6s_ease-out_forwards] text-sm leading-relaxed text-white/85 sm:text-base"
+            className="mt-3 animate-[heroRise_0.6s_ease-out_forwards] text-sm leading-relaxed text-white/85 sm:text-base"
             style={{ animationDelay: "200ms" }}
           >
             {active.description}

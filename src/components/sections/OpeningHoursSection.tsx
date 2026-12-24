@@ -16,6 +16,7 @@ type HourRow = {
 
 const OPENING_HOURS: HourRow[] = [
   { service: "Gym", time: "5:00 AM – 9:00 PM", days: "Daily", href: "/facilities/gym" },
+  { service: "Boxing", time: "6:00 AM – 10:00 PM", days: "Daily", href: "/facilities/boxing" },
   { service: "Restaurant", time: "7:00 AM – 10:00 PM", days: "Daily", href: "/facilities/restaurant" },
   { service: "Cafeteria", time: "7:00 AM – 9:00 PM", days: "Daily", href: "/facilities/cafeteria" },
   { service: "Spa", time: "10:00 AM – 7:00 PM", days: "Daily", href: "/facilities/spa" },

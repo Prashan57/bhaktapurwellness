@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { FacilitiesOverview } from "@/components/pages/FacilitiesOverview";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, simpleBreadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Facilities",
-  description:
-    "Explore every space at Bhaktapur Wellness — high-performance gym, pro boxing, heated pool, spa, sauna & steam, beauty parlour, cafeteria, and restaurant.",
-};
+export const metadata: Metadata = pageMetadata("facilities");
 
 export default function FacilitiesPage() {
-  return <FacilitiesOverview />;
+  return (
+    <>
+      <JsonLd data={simpleBreadcrumbJsonLd("Facilities", "/facilities")} />
+      <FacilitiesOverview />
+    </>
+  );
 }

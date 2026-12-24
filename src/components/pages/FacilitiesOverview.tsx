@@ -5,6 +5,7 @@ import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { COMMON_COPY } from "@/constants/copy";
 import { FACILITIES } from "@/data/facilities";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { FaArrowRight } from "react-icons/fa";
 import { GiLotus } from "react-icons/gi";
 
@@ -76,7 +77,7 @@ export function FacilitiesOverview() {
                       <span className="relative block h-52 overflow-hidden">
                         <Image
                           src={facility.image}
-                          alt=""
+                          alt={IMAGE_ALT[facility.image] ?? facility.name}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                           loading="lazy"

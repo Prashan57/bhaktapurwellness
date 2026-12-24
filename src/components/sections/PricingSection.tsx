@@ -7,6 +7,7 @@ import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { SECTION_COPY } from "@/constants/copy";
 import { COMBINED_PACKAGES, VIP_COPY } from "@/data/membership";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { goToSectionDelayed } from "@/lib/scroll";
 import Image from "next/image";
 import { useState, type MouseEvent } from "react";
@@ -65,7 +66,7 @@ export function PricingSection() {
             <span className="relative block min-h-52 overflow-hidden sm:min-h-full">
               <Image
                 src="/images/web/sauna-steam.jpg"
-                alt="Himalayan salt sauna glowing warm at Bhaktapur Wellness"
+                alt={IMAGE_ALT["/images/web/sauna-steam.jpg"]}
                 fill
                 sizes="(max-width: 640px) 100vw, 50vw"
                 loading="lazy"
