@@ -1,7 +1,14 @@
-import { SiteLayout } from "@/components/layouts/SiteLayout";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteLayout } from "@/components/layouts/SiteLayout";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { BRAND, PAGES, SITE_URL, businessJsonLd, websiteJsonLd } from "@/lib/seo";
+import {
+  BRAND,
+  GOOGLE_SITE_VERIFICATION,
+  PAGES,
+  SITE_URL,
+  businessJsonLd,
+  websiteJsonLd,
+} from "@/lib/seo";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import type { ReactNode } from "react";
@@ -27,9 +34,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
     apple: "/icons/apple-touch-icon.png",
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION,
+  },
 };
 
 export const viewport: Viewport = {

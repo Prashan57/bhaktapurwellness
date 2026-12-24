@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { BUSINESS, SOCIAL_PROFILES } from "@/data/business";
 import { JOB_OPENINGS } from "@/data/careers";
 import { OFFERS } from "@/data/offers";
+import type { Metadata } from "next";
 
 const PRODUCTION_URL = "https://thebhaktapurwellness.com";
 
@@ -28,6 +28,11 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 export const BRAND = BUSINESS.name;
+
+// Public Search Console verification token. Can be overridden by env var if
+// the property verification token is ever rotated.
+export const GOOGLE_SITE_VERIFICATION =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || "";
 export const DEFAULT_OG_IMAGE = "/images/gallery/hero.jpg";
 export const LOGO_IMAGE = "/icons/icon-512.png";
 
@@ -277,7 +282,9 @@ export function simpleBreadcrumbJsonLd(name: string, path: string) {
   ]);
 }
 
-function buildBreadcrumbJsonLd(items: ReadonlyArray<readonly [string, string]>) {
+function buildBreadcrumbJsonLd(
+  items: ReadonlyArray<readonly [string, string]>,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
