@@ -11,6 +11,7 @@ export const IMAGE_ALT: Record<string, string> = {
   "/images/gallery/healthy-food.jpg": "Fresh salad bowl with vegetables, chickpeas and avocado",
   "/images/gallery/bw.jpg": "Bhaktapur Wellness logo",
   "/images/logo/bw-rounded.png": "Bhaktapur Wellness logo",
+  "/images/logo/bw-mark.png": "Bhaktapur Wellness monogram",
   "/images/web/boxing-ring.jpg": "Black boxing gloves resting on a boxing ring canvas",
   "/images/web/sauna-steam.jpg": "Hot stone massage treatment at the spa",
   "/images/web/dance-studio.jpg": "Dancer posing on a city street at night",
