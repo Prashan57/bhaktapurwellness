@@ -1,5 +1,5 @@
 import { CONTACT } from "@/constants/constants";
-import { SOCIAL_PROFILES } from "@/data/business";
+import { BUSINESS, SOCIAL_PROFILES } from "@/data/business";
 import { FACILITIES } from "@/data/facilities";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,7 +45,7 @@ export function Footer() {
                   Wellness
                 </span>
                 <span className="mt-0.5 text-[0.6rem] font-bold uppercase tracking-[0.22em] text-slate-400">
-                  Gym, Restaurant, Parlour &amp; Spa
+                  {BUSINESS.tagline}
                 </span>
               </span>
             </Link>

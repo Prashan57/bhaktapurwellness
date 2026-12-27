@@ -164,7 +164,7 @@ export const FACILITIES: Facility[] = [
     plans: GYM_PLANS,
     plansTitle: "Gym Membership",
     plansNote:
-      "Train on your terms: pick a duration, upgrade to Extra Premium for sauna, steam, pool, and spa.",
+      "Train on your terms: pick the duration that suits you.",
     planGroups: [
       {
         title: "Zumba Membership",
@@ -173,12 +173,12 @@ export const FACILITIES: Facility[] = [
       },
       {
         title: "Cardio Membership",
-        note: "Dedicated cardio training with an Extra Premium path to sauna, steam, pool, and spa.",
+        note: "Dedicated cardio training, billed by duration.",
         plans: CARDIO_PLANS,
       },
       {
         title: "Gym + Cardio Membership",
-        note: "Combined strength and cardio access. Extra Premium adds sauna, steam, pool, and spa.",
+        note: "Combined strength and cardio access.",
         plans: GYM_CARDIO_PLANS,
       },
       {
@@ -281,7 +281,6 @@ export const FACILITIES: Facility[] = [
     gallery: [
       "/images/web/boxing-ring.jpg",
       "/images/gallery/qwe.jpg",
-      "/images/gallery/wellness-retreat.jpg",
     ],
     highlights: [
       "Regulation-size sparring ring",
@@ -338,8 +337,6 @@ export const FACILITIES: Facility[] = [
     image: "/images/web/pool-lanes.jpg",
     gallery: [
       "/images/web/pool-lanes.jpg",
-      "/images/gallery/hero.jpg",
-      "/images/gallery/bw.jpg",
     ],
     highlights: [
       "Indoor heated pool",
@@ -447,7 +444,6 @@ export const FACILITIES: Facility[] = [
     gallery: [
       "/images/web/salon-chair.jpg",
       "/images/gallery/spa-treatment.jpg",
-      "/images/gallery/wellness-retreat.jpg",
     ],
     highlights: [
       "Certified beauticians",

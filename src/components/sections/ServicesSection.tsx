@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/SectionHeader";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { COMMON_COPY, SECTION_COPY } from "@/constants/copy";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { goToSectionDelayed } from "@/lib/scroll";
 import Image from "next/image";
 import { useState, type MouseEvent } from "react";
@@ -236,7 +237,7 @@ export function ServicesSection() {
                       <span className="relative -m-7 mb-6 block h-44 overflow-hidden sm:-m-8 sm:h-48">
                         <Image
                           src={facility.image}
-                          alt={`${facility.name}: ${facility.tag}`}
+                          alt={IMAGE_ALT[facility.image] ?? `${facility.name}: ${facility.tag}`}
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           loading="lazy"

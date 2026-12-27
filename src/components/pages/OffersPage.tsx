@@ -6,6 +6,7 @@ import { StateBlock } from "@/components/ui/StateBlock";
 import { Eyebrow, GradientText } from "@/components/ui/SectionHeader";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { EMPTY_STATE_COPY } from "@/constants/copy";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { OFFERS, type Offer } from "@/data/offers";
 import { FaArrowRight, FaTags } from "react-icons/fa";
 import { FiCalendar } from "react-icons/fi";
@@ -27,17 +28,17 @@ export function OffersPage() {
         aria-labelledby="offers-title"
         className="relative flex min-h-[68vh] items-end overflow-hidden"
       >
-        <div className="absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0">
           <Image
             src="/images/gallery/spa-treatment.jpg"
-            alt=""
+            alt={IMAGE_ALT["/images/gallery/spa-treatment.jpg"] ?? "Spa treatment"}
             fill
             priority
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
         </div>
 
         <div className="container relative z-10 pb-14 pt-36 md:pt-40">

@@ -164,7 +164,6 @@ export function Navbar() {
                   fill
                   sizes="40px"
                   className="object-cover"
-                  priority
                 />
               </span>
               <span className="hidden flex-col leading-none sm:flex">

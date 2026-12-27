@@ -13,17 +13,17 @@ export function FacilitiesOverview() {
   return (
     <div className="relative overflow-hidden bg-[#041a1b] text-white">
       <section aria-labelledby="facilities-title" className="relative flex min-h-[68vh] items-end overflow-hidden">
-        <div className="absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0">
           <Image
-            src="/images/gallery/wellness-retreat.jpg"
-            alt=""
+            src="/images/gallery/hero.jpg"
+            alt={IMAGE_ALT["/images/gallery/hero.jpg"] ?? "Dumbbell rack on the gym floor"}
             fill
             priority
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
         </div>
 
         <div className="container relative z-10 pb-14 pt-36 md:pt-40">

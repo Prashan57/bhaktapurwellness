@@ -9,13 +9,14 @@ import { PricingSection } from '@/components/sections/PricingSection';
 import { FaqSection } from '@/components/sections/FaqSection';
 import { JsonLd } from '@/components/JsonLd';
 import { FAQ_ITEMS } from '@/data/faq';
-import { faqJsonLd, pageMetadata } from '@/lib/seo';
+import { faqJsonLd, pageMetadata, simpleBreadcrumbJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata("home");
 
 export default function Home() {
   return (
     <div className="min-h-screen">
+      <JsonLd data={simpleBreadcrumbJsonLd("Home", "/")} />
       <JsonLd data={faqJsonLd(FAQ_ITEMS)} />
       
       {/* Hero Section */}

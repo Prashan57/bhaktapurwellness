@@ -22,10 +22,10 @@ export function FacilityPage({ facility }: { facility: Facility }) {
     <div className="relative overflow-hidden bg-[#041a1b] text-white">
       {/* Hero */}
       <section aria-labelledby="facility-title" className="relative flex min-h-[82svh] items-end overflow-hidden">
-        <div className="absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0">
           <Image src={facility.image} alt={IMAGE_ALT[facility.image] ?? facility.name} fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
         </div>
 
         <div className="container relative z-10 pb-14 pt-36 md:pt-40">
@@ -221,10 +221,16 @@ export function FacilityPage({ facility }: { facility: Facility }) {
                 Inside the <GradientText>{facility.shortName}</GradientText>
               </h2>
             </div>
-            <Link href="#contact" className="inline-flex items-center gap-2 rounded-lg text-xs font-bold uppercase tracking-[0.2em] text-[#fdd693] transition-colors hover:text-[#fff0d0]">
-              {COMMON_COPY.planVisit}
-              <FaArrowRight aria-hidden="true" className="h-3 w-3" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/gallery" className="inline-flex items-center gap-2 rounded-lg text-xs font-bold uppercase tracking-[0.2em] text-[#fdd693] transition-colors hover:text-[#fff0d0]">
+                View Full Gallery
+                <FaArrowRight aria-hidden="true" className="h-3 w-3" />
+              </Link>
+              <Link href="#contact" className="inline-flex items-center gap-2 rounded-lg text-xs font-bold uppercase tracking-[0.2em] text-[#fdd693] transition-colors hover:text-[#fff0d0]">
+                {COMMON_COPY.planVisit}
+                <FaArrowRight aria-hidden="true" className="h-3 w-3" />
+              </Link>
+            </div>
           </InView>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -301,7 +307,7 @@ export function FacilityPage({ facility }: { facility: Facility }) {
           </InView>
 
           <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3" aria-label="Other facilities">
-            {others.slice(0, 6).map((other, i) => (
+            {others.map((other, i) => (
               <li key={other.slug} className="h-full">
                 <InView delay={Math.min(i * 60, 300)} className="h-full">
                   <TiltCard className="h-full">
@@ -417,7 +423,7 @@ function PlanCard({
               <p className="mt-1 text-xs font-semibold text-[#f3be6a]">1-Year Premium Plan</p>
             ) : null}
             {plan.inclusions && (
-              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm text-slate-200" aria-label={`${plan.duration} Extra Premium includes`}>
+              <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-sm text-slate-200" aria-label={`${plan.duration} includes`}>
                 {plan.inclusions.map((benefit) => (
                   <li key={benefit} className="flex items-start gap-2.5">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#fdd693]/25 bg-[#fdd693]/15 text-[#fdd693]">

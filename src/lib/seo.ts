@@ -1,5 +1,6 @@
 import { BUSINESS, SOCIAL_PROFILES } from "@/data/business";
 import { JOB_OPENINGS } from "@/data/careers";
+import { IMAGE_ALT } from "@/data/imageAlt";
 import { OFFERS } from "@/data/offers";
 import type { Metadata } from "next";
 
@@ -7,20 +8,57 @@ const PRODUCTION_URL = "https://thebhaktapurwellness.com";
 
 /**
  * Production origin. `NEXT_PUBLIC_SITE_URL` can override it for a future
- * domain, but only with a real HTTPS origin - localhost/local builds fall
- * back to production so canonical, OpenGraph and sitemap URLs never leak
- * `http://localhost:3000`.
+ * production domain, but localhost, private/IP hosts, non-HTTPS URLs and
+ * staging/preview platform hostnames fall back to production so canonical,
+ * OpenGraph, JSON-LD and sitemap URLs never leak a non-production origin.
  */
 function resolveSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (!raw) return PRODUCTION_URL;
   try {
     const parsed = new URL(raw);
-    const isLocal = ["localhost", "127.0.0.1", "0.0.0.0"].includes(
-      parsed.hostname,
-    );
-    if (parsed.protocol !== "https:" || isLocal) return PRODUCTION_URL;
-    return parsed.origin.replace(/\/+$/, "");
+    if (
+      parsed.protocol !== "https:" ||
+      parsed.username ||
+      parsed.password ||
+      parsed.search ||
+      parsed.hash ||
+      (parsed.port && parsed.port !== "443")
+    ) {
+      return PRODUCTION_URL;
+    }
+
+    const hostname = parsed.hostname.toLowerCase();
+    const isLocalOrPrivate =
+      hostname === "localhost" ||
+      hostname.endsWith(".localhost") ||
+      hostname.endsWith(".local") ||
+      /^127\./.test(hostname) ||
+      /^10\./.test(hostname) ||
+      /^192\.168\./.test(hostname) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(hostname) ||
+      /^169\.254\./.test(hostname);
+    const isIpLiteral =
+      /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) ||
+      (hostname.startsWith("[") && hostname.endsWith("]"));
+    const isSingleLabelHost = !hostname.includes(".");
+    const isPreviewOrStaging =
+      /(^|[.-])(staging|stage|preview|deploy-preview|pr|dev|development|test|testing|internal)([.-]|$)/.test(
+        hostname,
+      ) ||
+      /\.(vercel\.app|netlify\.app|pages\.dev|workers\.dev|onrender\.com|fly\.dev|herokuapp\.com)$/.test(
+        hostname,
+      );
+
+    if (
+      isLocalOrPrivate ||
+      isIpLiteral ||
+      isSingleLabelHost ||
+      isPreviewOrStaging
+    ) {
+      return PRODUCTION_URL;
+    }
+    return parsed.origin;
   } catch {
     return PRODUCTION_URL;
   }
@@ -29,15 +67,10 @@ function resolveSiteUrl(): string {
 export const SITE_URL = resolveSiteUrl();
 export const BRAND = BUSINESS.name;
 
-// Public Search Console verification token. Built in as a fallback so the meta
-// tag ships even when the env var is not configured; env can override it if
-// the property verification token is ever rotated.
-const DEFAULT_GOOGLE_SITE_VERIFICATION =
-  "7b-LPaue3qHRk8GEejqrwPTczv2G_ceJFbaoq3vMj2Y";
-
+// Search Console meta verification is environment-driven. The static HTML
+// verification file in public/ remains available as a second method.
 export const GOOGLE_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
-  DEFAULT_GOOGLE_SITE_VERIFICATION;
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 export const DEFAULT_OG_IMAGE = "/images/gallery/hero.jpg";
 export const LOGO_IMAGE = "/icons/icon-512.png";
 
@@ -105,7 +138,7 @@ export const PAGES: Record<string, Page> = {
     path: "/facilities/gym",
     title: "Gym, Zumba & Personal Training in Bhaktapur",
     description:
-      "Gym with licensed trainers, personal training, Zumba and professional diet plan support in Kaushaltar, Bhaktapur. Open 5 AM to 9 PM.",
+      "Gym with licensed trainers, personal training, Zumba and diet plan support in Kaushaltar, Bhaktapur. Open daily from 5 AM.",
     image: "/images/web/gym-floor.jpg",
   },
   boxing: {
@@ -203,24 +236,26 @@ export function pageMetadata(key: string): Metadata {
   if (!p) return {};
 
   const image = p.image ?? DEFAULT_OG_IMAGE;
+  const absoluteImage = absoluteUrl(image);
   const dimensions = OG_IMAGE_DIMENSIONS[image];
   const images = [
     {
-      url: image,
-      alt: `${p.title} – ${BRAND}`,
+      url: absoluteImage,
+      alt: IMAGE_ALT[image] ?? (p.title.includes(BRAND) ? p.title : `${p.title} – ${BRAND}`),
       ...(dimensions ?? {}),
     },
   ];
+  const canonical = absoluteUrl(p.path);
 
   return {
     title: key === "home" ? { absolute: p.title } : p.title,
     description: p.description,
-    alternates: { canonical: p.path },
+    alternates: { canonical },
     robots: isPageIndexable(key) ? ROBOTS : NOINDEX_ROBOTS,
     openGraph: {
       title: p.title,
       description: p.description,
-      url: p.path,
+      url: canonical,
       siteName: BRAND,
       locale: "en_US",
       type: "website",
@@ -239,17 +274,23 @@ export const SAME_AS = SOCIAL_PROFILES.map((profile) => profile.href);
 
 export const businessJsonLd = {
   "@context": "https://schema.org",
-  "@type": ["HealthClub", "Restaurant", "DaySpa"],
+  // Primary type for the multi-facility wellness complex. Avoid stacking
+  // unrelated LocalBusiness subtypes on one entity.
+  "@type": "HealthClub",
   "@id": `${SITE_URL}/#business`,
   name: BRAND,
   alternateName: BUSINESS.legalName,
   description:
     "Gym, boxing, heated pool, spa, sauna, salon, cafeteria and restaurant under one roof in Kaushaltar, Madhyapur Thimi, Bhaktapur.",
-  url: SITE_URL,
+  url: absoluteUrl("/"),
   image: absoluteUrl(DEFAULT_OG_IMAGE),
   logo: absoluteUrl(LOGO_IMAGE),
   telephone: BUSINESS.phones[1].e164,
   email: BUSINESS.email,
+  contactPoint: BUSINESS.phones.map((phone) => ({
+    "@type": "ContactPoint",
+    telephone: phone.e164,
+  })),
   address: {
     "@type": "PostalAddress",
     streetAddress: BUSINESS.address.street,
@@ -264,7 +305,7 @@ export const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
-  url: SITE_URL,
+  url: absoluteUrl("/"),
   name: BRAND,
   description:
     "Bhaktapur Wellness: gym, spa, pool, restaurant, salon and more in Kaushaltar, Madhyapur Thimi.",
@@ -281,6 +322,9 @@ export function breadcrumbJsonLd(slug: string, name: string) {
 }
 
 export function simpleBreadcrumbJsonLd(name: string, path: string) {
+  // The homepage is the root of the trail, so it gets a single-item
+  // BreadcrumbList instead of a duplicated Home -> Home trail.
+  if (path === "/") return buildBreadcrumbJsonLd([[name, path]]);
   return buildBreadcrumbJsonLd([
     ["Home", "/"],
     [name, path],

@@ -66,17 +66,17 @@ export function GalleryPage() {
         aria-labelledby="gallery-page-title"
         className="relative flex min-h-[62vh] items-end overflow-hidden"
       >
-        <div className="absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0">
           <Image
             src="/images/web/gym-floor.jpg"
-            alt=""
+            alt={IMAGE_ALT["/images/web/gym-floor.jpg"] ?? "Dumbbell rack on the gym floor"}
             fill
             priority
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
-          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#041a1b] via-[#0a4243]/55 to-black/45" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#041a1b] to-transparent" />
         </div>
 
         <div className="container relative z-10 pb-14 pt-36 md:pt-40">
@@ -153,6 +153,21 @@ export function GalleryPage() {
               ))}
             </ul>
           )}
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-bold uppercase tracking-[0.2em]">
+            <Link
+              href="/facilities"
+              className="rounded-lg text-[#fdd693] transition-colors hover:text-[#fff0d0]"
+            >
+              Explore All Facilities
+            </Link>
+            <Link
+              href="/#contact"
+              className="rounded-lg text-[#fdd693] transition-colors hover:text-[#fff0d0]"
+            >
+              Plan a Visit
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -221,8 +236,8 @@ export function GalleryPage() {
               alt={IMAGE_ALT[active.image] ?? active.title}
               fill
               sizes="100vw"
+              loading="eager"
               className="object-contain"
-              priority
             />
           </figure>
 

@@ -20,24 +20,31 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: PAGES.home.title,
-    template: `%s | ${BRAND}`,
-  },
-  description: PAGES.home.description,
-  applicationName: BRAND,
-  manifest: "/manifest.webmanifest",
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
-  },
-  verification: {
-    google: GOOGLE_SITE_VERIFICATION,
-  },
-};
+function buildMetadata(): Metadata {
+  const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: PAGES.home.title,
+      template: `%s | ${BRAND}`,
+    },
+    description: PAGES.home.description,
+    applicationName: BRAND,
+    manifest: "/manifest.webmanifest",
+    icons: {
+      icon: "/favicon.ico",
+      shortcut: "/favicon.ico",
+      apple: "/icons/apple-touch-icon.png",
+    },
+  };
+
+  if (GOOGLE_SITE_VERIFICATION) {
+    metadata.verification = { google: GOOGLE_SITE_VERIFICATION };
+  }
+
+  return metadata;
+}
+
+export const metadata: Metadata = buildMetadata();
 
 export const viewport: Viewport = {
   width: "device-width",
