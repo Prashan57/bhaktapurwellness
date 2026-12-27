@@ -31,7 +31,24 @@ function buildMetadata(): Metadata {
     applicationName: BRAND,
     manifest: "/manifest.webmanifest",
     icons: {
-      icon: "/favicon.ico",
+      icon: [
+        {
+          url: "/icons/favicon-16x16.png",
+          type: "image/png",
+          sizes: "16x16",
+        },
+        {
+          url: "/icons/favicon-32x32.png",
+          type: "image/png",
+          sizes: "32x32",
+        },
+        {
+          url: "/icons/favicon-48x48.png",
+          type: "image/png",
+          sizes: "48x48",
+        },
+        { url: "/favicon.ico", type: "image/x-icon", sizes: "any" },
+      ],
       shortcut: "/favicon.ico",
       apple: "/icons/apple-touch-icon.png",
     },

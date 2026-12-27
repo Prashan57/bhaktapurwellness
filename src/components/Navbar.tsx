@@ -159,7 +159,7 @@ export function Navbar() {
             >
               <span className="relative block h-9 w-9 overflow-hidden rounded-full border border-[#fdd693]/60 bg-black/30 shadow-md transition-transform duration-300 group-hover:scale-110 md:h-10 md:w-10">
                 <Image
-                  src="/images/gallery/bw.jpg"
+                  src="/images/logo/bw-rounded.png"
                   alt=""
                   fill
                   sizes="40px"

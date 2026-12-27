@@ -30,7 +30,7 @@ export function Footer() {
             >
               <span className="relative block h-11 w-11 overflow-hidden rounded-full border border-[#fdd693]/50 shadow-lg">
                 <Image
-                  src="/images/gallery/bw.jpg"
+                  src="/images/logo/bw-rounded.png"
                   alt=""
                   fill
                   sizes="44px"
